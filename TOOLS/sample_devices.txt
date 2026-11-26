@@ -1,0 +1,55 @@
+﻿====================================================================
+  MuScriptor Hardware Lookup — римеры устройств по категориям
+  Скопируйте любое название и вставьте в поле поиска окна Info
+====================================================================
+
+[Motherboard / атеринские платы]
+MSI A68HM-E33 V2
+ASUS PRIME Z790-P WIFI
+GIGABYTE B550 AORUS ELITE V2
+MSI MAG Z890 TOMAHAWK WIFI
+ASUS P8Z77-V LX
+ASRock B450M Pro4
+ASUS ROG STRIX X670E-E GAMING WIFI
+GIGABYTE H610M H V2 DDR4
+
+[Processor / роцессоры]
+AMD A10-8750 Radeon R7, 12 Compute Cores 4C+8G
+Intel(R) Core(TM) i7-13700K
+AMD Ryzen 7 5800X 8-Core Processor
+AMD Ryzen 7 9800X3D 8-Core Processor
+Intel(R) Core(TM) Ultra 9 285K
+Intel(R) Core(TM) i5-2500K CPU @ 3.30GHz
+AMD FX-8350 Eight-Core Processor
+Intel(R) Xeon(R) CPU E5-2678 v3 @ 2.50GHz
+
+[Graphics Card / идеокарты]
+AMD Radeon R7 Graphics
+NVIDIA GeForce RTX 4070 Ti
+NVIDIA GeForce RTX 5080
+NVIDIA GeForce GTX 1060 6GB
+NVIDIA GeForce GTX 750 Ti
+AMD Radeon RX 580 2048SP
+AMD Radeon RX 7800 XT
+AMD Radeon RX 9070 XT
+Intel(R) Arc(TM) A770 Graphics
+
+[RAM Memory / перативная память]
+Samsung M378B5773CH0-CK0 2 GB [DDR3, 1600 MHz]
+Kingston FURY Beast 16 GB [DDR5, 6000 MHz]
+Crucial Ballistix 8 GB [DDR4, 3200 MHz]
+Corsair Vengeance LPX 32 GB [DDR4, 3600 MHz]
+G.Skill Trident Z5 RGB 32 GB [DDR5, 6400 MHz]
+
+[Storage Drive / акопители SSD & HDD]
+ST3750528AS - 699 GB [HDD]
+Samsung SSD 990 PRO 2TB [NVMe SSD]
+Kingston NV2 1TB [NVMe SSD]
+Crucial MX500 500GB [SSD]
+WDC WD10EZEX-08WN4A0 - 931 GB [HDD]
+Crucial T705 2TB PCIe Gen5 [NVMe SSD]
+
+[Hardware Acceleration / Ускорители и API]
+DirectML • ROCm/Vulkan • FP16
+NVIDIA CUDA • Tensor/FP16
+Intel oneAPI / XMX
