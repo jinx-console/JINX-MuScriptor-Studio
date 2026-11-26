@@ -1,4 +1,4 @@
-﻿> 🌐 **Язык / Language / 语言:** **🇷🇺 Русский** | [🇬🇧 English](README.en.md) | [🇨🇳 中文](README.zh.md)
+﻿> **Язык / Language / 语言:** **Русский** | [English](README.en.md) | [中文](README.zh.md)
 
 # JINX MuScriptor Studio
 > **Разработчик:** JINX-console Ltd. · **Статус:** `Public Alpha (v.0.1.0a)` · **Платформа:** Windows 10 / 11 (x64)  
@@ -49,5 +49,6 @@
 ## Благодарности и лицензирование
 - **Графический интерфейс, Piano Roll, гитарный модуль и CLI-оболочка** разработаны **JINX-console Ltd.** и распространяются под лицензией **MIT** (см. файл [`LICENSE`](LICENSE)).
 - **Модели транскрипции и Python-бэкенд `muscriptor`** разработаны командами **[Kyutai](https://kyutai.org)** и **[Mirelo](https://mirelo.ai)** (Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel, Alexandre Défossez). Код оригинального движка распространяется под лицензией **MIT**, веса моделей - под некоммерческой лицензией **CC BY-NC 4.0**.
+
 
 
