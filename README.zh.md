@@ -1,4 +1,4 @@
-﻿> **Язык / Language / 语言:** [Русский](README.md) | [English](README.en.md) | **中文**
+﻿> **Language:** [Русский](README.md) | [English](README.en.md) | **中文**
 # JINX MuScriptor Studio
 **适用于 Windows 的离线多乐器音频转 MIDI、五线谱与吉他六线谱工作站。**
 JINX MuScriptor Studio 是一款基于 **MuScriptor** 神经网络转录引擎的独立桌面工作站及命令行批处理工具。它可将多声部和单声部音频文件（.mp3、.wav、.flac、.ogg、.m4a）转换为可编辑的 MIDI 编曲、标准五线谱以及交互式吉他指板六线谱--全程完全离线运行，无需依赖任何云端服务。
@@ -21,9 +21,9 @@ JINX MuScriptor Studio 是一款基于 **MuScriptor** 神经网络转录引擎�
 * **100% 离线便携运行：** 所有神经网络权重与数字信号处理（DSP）引擎均在本地（CPU/GPU）运行，您的音频数据绝不会上传至云端。
 * **批量 CLI 自动化：** 支持通过终端或批处理脚本一键将整个文件夹的音频批量转换为干净的分轨 MIDI。
 ---
-## 系统要求
+## 最低系统要求
 * **操作系统：** Windows 10 / Windows 11（64位）
-* **内存：** 最低 4 GB
+* **内存：** 4 GB
 * **硬盘空间：** 解压后需约 600 MB 可用空间
 * **显卡 (GPU)：** 可选（开箱即用支持纯 CPU 运行；配备支持 CUDA 的 NVIDIA 显卡可大幅加速推理）
 ---
