@@ -1,22 +1,7 @@
-<svg xmlns="http://w3.org" viewBox="0 0 1280 420" width="1280" height="420">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0f19"/>
-      <stop offset="50%" stop-color="#131c31"/>
-      <stop offset="100%" stop-color="#1a2440"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
-    <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <rect width="1280" height="420" rx="18" fill="url(#bg)"/>
-  <rect x="8" y="8" width="1264" height="404" rx="14" fill="none" stroke="url(#accent)" stroke-width="2" stroke-opacity="0.45"/>
-  <g opacity="0.22">
+<svg xmlns="http://w3.org" width="1280" height="420">
+  <rect width="1280" height="420" rx="18" fill="#0d1322"/>
+  <rect x="10" y="10" width="1260" height="400" rx="14" fill="#131c31" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5"/>
+  <g opacity="0.25">
     <rect x="65" y="70" width="130" height="14" rx="7" fill="#38bdf8"/>
     <rect x="115" y="102" width="180" height="14" rx="7" fill="#a855f7"/>
     <rect x="55" y="310" width="160" height="14" rx="7" fill="#a855f7"/>
@@ -26,21 +11,21 @@
     <rect x="1030" y="308" width="175" height="14" rx="7" fill="#38bdf8"/>
     <rect x="970" y="340" width="220" height="14" rx="7" fill="#a855f7"/>
   </g>
-  <g fill="url(#barGrad)" opacity="0.9">
-    <rect x="556" y="78" width="10" height="28" rx="5"/>
-    <rect x="574" y="64" width="10" height="56" rx="5"/>
-    <rect x="592" y="50" width="10" height="84" rx="5"/>
-    <rect x="610" y="68" width="10" height="48" rx="5"/>
-    <rect x="628" y="44" width="10" height="96" rx="5"/>
-    <rect x="646" y="58" width="10" height="68" rx="5"/>
-    <rect x="664" y="72" width="10" height="40" rx="5"/>
-    <rect x="682" y="54" width="10" height="76" rx="5"/>
-    <rect x="700" y="70" width="10" height="44" rx="5"/>
-    <rect x="718" y="80" width="10" height="24" rx="5"/>
+  <g opacity="0.95">
+    <rect x="556" y="78" width="10" height="28" rx="5" fill="#38bdf8"/>
+    <rect x="574" y="64" width="10" height="56" rx="5" fill="#60a5fa"/>
+    <rect x="592" y="50" width="10" height="84" rx="5" fill="#818cf8"/>
+    <rect x="610" y="68" width="10" height="48" rx="5" fill="#a855f7"/>
+    <rect x="628" y="44" width="10" height="96" rx="5" fill="#38bdf8"/>
+    <rect x="646" y="58" width="10" height="68" rx="5" fill="#60a5fa"/>
+    <rect x="664" y="72" width="10" height="40" rx="5" fill="#818cf8"/>
+    <rect x="682" y="54" width="10" height="76" rx="5" fill="#a855f7"/>
+    <rect x="700" y="70" width="10" height="44" rx="5" fill="#38bdf8"/>
+    <rect x="718" y="80" width="10" height="24" rx="5" fill="#a855f7"/>
   </g>
   <text x="640" y="182" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="18" font-weight="bold" letter-spacing="4">JINX CONSOLE LTD.</text>
   <text x="640" y="252" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="62" font-weight="bold">JINX MuScriptor Studio</text>
   <text x="640" y="305" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="23">Offline AI Audio-to-MIDI, Sheet Music &amp; Guitar Tabs for Windows</text>
-  <rect x="430" y="338" width="420" height="34" rx="17" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <rect x="430" y="338" width="420" height="34" rx="17" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
   <text x="640" y="360" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="14" font-weight="bold">PowerShell | Native WinAPI | 100% Offline AI</text>
 </svg>
