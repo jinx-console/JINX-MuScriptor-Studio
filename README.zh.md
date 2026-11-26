@@ -1,4 +1,8 @@
 ﻿> **Language:** [Русский](README.md) | [English](README.en.md) | **中文**
+
+<div align="center">
+  <img src="assets/social_preview.png" alt="JINX MuScriptor Studio" width="100%">
+</div>
 # JINX MuScriptor Studio
 **适用于 Windows 的离线多乐器音频转 MIDI、五线谱与吉他六线谱专业工作站。**  
 *由 **JINX Console Ltd.** 研发*
@@ -34,3 +38,4 @@ JINX MuScriptor Studio 是一款基于 **MuScriptor** 神经网络转录引擎�
 ## 开源许可证与版权
 本项目基于 **MIT License** 开源发布，详情请参阅 [LICENSE](LICENSE) 文件。  
 © 2026 **JINX Console Ltd.** 保留所有权利。
+

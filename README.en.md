@@ -1,4 +1,8 @@
 ﻿> **Language:** [Русский](README.md) | **English** | [中文](README.zh.md)
+
+<div align="center">
+  <img src="assets/social_preview.png" alt="JINX MuScriptor Studio" width="100%">
+</div>
 # JINX MuScriptor Studio
 **Offline Multi-Instrument Audio-to-MIDI, Sheet Music & Guitar Tablature Workstation for Windows.**  
 *Developed by **JINX Console Ltd.***
@@ -34,3 +38,4 @@ This release is currently in **Public Alpha (.0.1.0a)**. If you encounter an is
 ## License & Copyright
 Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.  
 © 2026 **JINX Console Ltd.** All rights reserved.
+
