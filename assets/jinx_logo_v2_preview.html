@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<style>
+body{margin:0;background:#08090c;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:"Segoe UI",sans-serif;color:#e2e8f0}
+.card{background:transparent;border:1px solid #27272a;border-radius:14px;padding:18px 26px;text-align:center}
+.hint{margin-top:10px;font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="card">
+__<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://w3.org" viewBox="0 0 540 310" width="540" height="310">
+  <defs>
+    <style>
+      @keyframes starDrift {
+        0%,100% { transform: scale(0.97) rotate(-2deg); opacity: 0.92; }
+        50%     { transform: scale(1.03) rotate(2deg);  opacity: 1.00; }
+      }
+      @keyframes bobJ {
+        0%,100% { transform: translate(-2px, 0px) rotate(-1.6deg); }
+        45%     { transform: translate(2.5px, -3px) rotate(1.7deg); }
+      }
+      @keyframes bobI {
+        0%,100% { transform: translate(1.8px, -1.5px) rotate(1.8deg); }
+        50%     { transform: translate(-2.2px, 2px) rotate(-1.6deg); }
+      }
+      @keyframes bobN {
+        0%,100% { transform: translate(-1.5px, 1.5px) rotate(1.4deg); }
+        42%     { transform: translate(2.4px, -2.5px) rotate(-1.8deg); }
+      }
+      @keyframes bobX {
+        0%,100% { transform: translate(2.2px, 0px) rotate(-1.7deg); }
+        48%     { transform: translate(-2.4px, -2.6px) rotate(1.6deg); }
+      }
+      .star-v2 { transform-box: view-box; transform-origin: 270px 156px; animation: starDrift 4.6s ease-in-out infinite; }
+      .v2-j    { transform-box: view-box; transform-origin: 125px 150px; animation: bobJ 3.7s ease-in-out -0.2s infinite; }
+      .v2-i    { transform-box: view-box; transform-origin: 215px 150px; animation: bobI 4.2s ease-in-out -1.3s infinite; }
+      .v2-n    { transform-box: view-box; transform-origin: 295px 150px; animation: bobN 3.9s ease-in-out -2.0s infinite; }
+      .v2-x    { transform-box: view-box; transform-origin: 410px 150px; animation: bobX 4.4s ease-in-out -0.9s infinite; }
+    </style>
+    <linearGradient id="v2Cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5f3fc"/>
+      <stop offset="45%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <radialGradient id="v2White" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </radialGradient>
+    <linearGradient id="v2Purp" x1="0%" y1="0%" x2="15%" y2="100%">
+      <stop offset="0%" stop-color="#f0abfc"/>
+      <stop offset="38%" stop-color="#c026d3"/>
+      <stop offset="82%" stop-color="#86198f"/>
+      <stop offset="100%" stop-color="#4a044e"/>
+    </linearGradient>
+    <linearGradient id="v2Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="48%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="v2BadgeText" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <filter id="v2Neon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="v2ClipJ">
+      <path d="M 142,102 L 182,98 L 180,184 C 178,224 146,242 98,236 C 64,232 44,210 50,186 C 55,166 78,160 96,170 C 108,176 106,192 94,196 C 118,200 138,190 140,168 Z"/>
+      <path d="M 192,98 C 176,70 138,66 104,84 C 74,100 52,126 38,156 L 64,164 C 78,136 102,114 130,106 C 154,98 176,102 196,114 C 216,96 238,90 260,98 C 244,78 214,76 192,98 Z"/>
+    </clipPath>
+    <clipPath id="v2ClipI">
+      <path d="M 196,124 L 236,118 L 238,214 L 196,218 Z"/>
+    </clipPath>
+    <clipPath id="v2ClipN">
+      <path d="M 250,120 L 288,116 L 290,140 C 306,118 330,112 350,124 C 368,134 372,158 370,214 L 330,218 L 330,162 C 330,146 318,140 304,144 C 292,148 288,160 288,176 L 288,216 L 250,218 Z"/>
+    </clipPath>
+    <clipPath id="v2ClipX">
+      <path d="M 380,114 L 424,108 L 444,142 L 470,106 L 510,112 L 466,162 L 514,216 L 468,220 L 440,182 L 410,220 L 368,216 L 416,162 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Асимметричная диагональная звезда -->
+  <g class="star-v2" filter="url(#v2Neon)">
+    <polygon points="318,14 348,96 486,46 420,136 526,168 412,202 468,278 344,226 276,304 228,228 84,292 154,194 20,146 164,116 128,36 244,86" fill="url(#v2Cyan)" stroke="#06b6d4" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="310,38 336,108 456,64 400,140 492,168 392,196 440,260 336,214 276,280 234,214 114,268 172,186 58,146 180,122 150,54 250,96" fill="url(#v2White)"/>
+  </g>
+  <!-- Буква J + широкий колпак над J и i -->
+  <g class="v2-j">
+    <path d="M 142,102 L 182,98 L 180,184 C 178,224 146,242 98,236 C 64,232 44,210 50,186 C 55,166 78,160 96,170 C 108,176 106,192 94,196 C 118,200 138,190 140,168 Z" fill="#070412" stroke="#070412" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M 192,98 C 176,70 138,66 104,84 C 74,100 52,126 38,156 L 64,164 C 78,136 102,114 130,106 C 154,98 176,102 196,114 C 216,96 238,90 260,98 C 244,78 214,76 192,98 Z" fill="#070412" stroke="#070412" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M 142,102 L 182,98 L 180,184 C 178,224 146,242 98,236 C 64,232 44,210 50,186 C 55,166 78,160 96,170 C 108,176 106,192 94,196 C 118,200 138,190 140,168 Z" fill="url(#v2Purp)"/>
+    <path d="M 192,98 C 176,70 138,66 104,84 C 74,100 52,126 38,156 L 64,164 C 78,136 102,114 130,106 C 154,98 176,102 196,114 C 216,96 238,90 260,98 C 244,78 214,76 192,98 Z" fill="url(#v2Purp)"/>
+    <g clip-path="url(#v2ClipJ)">
+      <ellipse cx="152" cy="84" rx="22" ry="13" fill="url(#v2Gold)"/>
+      <ellipse cx="86" cy="116" rx="20" ry="14" fill="url(#v2Gold)"/>
+      <ellipse cx="162" cy="144" rx="18" ry="22" fill="url(#v2Gold)"/>
+      <ellipse cx="144" cy="210" rx="26" ry="16" fill="url(#v2Gold)"/>
+      <ellipse cx="76" cy="196" rx="20" ry="16" fill="url(#v2Gold)"/>
+    </g>
+    <circle cx="36" cy="166" r="12" fill="url(#v2Gold)" stroke="#070412" stroke-width="5.5"/>
+    <circle cx="266" cy="98" r="10" fill="url(#v2Gold)" stroke="#070412" stroke-width="5"/>
+  </g>
+  <!-- Буква i с крупной золотой точкой -->
+  <g class="v2-i">
+    <path d="M 196,124 L 236,118 L 238,214 L 196,218 Z" fill="#070412" stroke="#070412" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M 196,124 L 236,118 L 238,214 L 196,218 Z" fill="url(#v2Purp)"/>
+    <g clip-path="url(#v2ClipI)">
+      <ellipse cx="214" cy="146" rx="18" ry="16" fill="url(#v2Gold)"/>
+      <ellipse cx="220" cy="194" rx="20" ry="18" fill="url(#v2Gold)"/>
+    </g>
+    <circle cx="214" cy="94" r="18" fill="url(#v2Gold)" stroke="#070412" stroke-width="6.5"/>
+  </g>
+  <!-- Буква n -->
+  <g class="v2-n">
+    <path d="M 250,120 L 288,116 L 290,140 C 306,118 330,112 350,124 C 368,134 372,158 370,214 L 330,218 L 330,162 C 330,146 318,140 304,144 C 292,148 288,160 288,176 L 288,216 L 250,218 Z" fill="#070412" stroke="#070412" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M 250,120 L 288,116 L 290,140 C 306,118 330,112 350,124 C 368,134 372,158 370,214 L 330,218 L 330,162 C 330,146 318,140 304,144 C 292,148 288,160 288,176 L 288,216 L 250,218 Z" fill="url(#v2Purp)"/>
+    <g clip-path="url(#v2ClipN)">
+      <ellipse cx="270" cy="148" rx="18" ry="20" fill="url(#v2Gold)"/>
+      <ellipse cx="342" cy="140" rx="22" ry="16" fill="url(#v2Gold)"/>
+      <ellipse cx="272" cy="202" rx="18" ry="16" fill="url(#v2Gold)"/>
+      <ellipse cx="350" cy="196" rx="22" ry="18" fill="url(#v2Gold)"/>
+    </g>
+  </g>
+  <!-- Буква x со спиральным завитком сверху справа -->
+  <g class="v2-x">
+    <path d="M 380,114 L 424,108 L 444,142 L 470,106 L 510,112 L 466,162 L 514,216 L 468,220 L 440,182 L 410,220 L 368,216 L 416,162 Z" fill="#070412" stroke="#070412" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M 380,114 L 424,108 L 444,142 L 470,106 L 510,112 L 466,162 L 514,216 L 468,220 L 440,182 L 410,220 L 368,216 L 416,162 Z" fill="url(#v2Purp)"/>
+    <g clip-path="url(#v2ClipX)">
+      <ellipse cx="404" cy="132" rx="20" ry="16" fill="url(#v2Gold)"/>
+      <ellipse cx="480" cy="128" rx="20" ry="16" fill="url(#v2Gold)"/>
+      <ellipse cx="442" cy="164" rx="26" ry="18" fill="url(#v2Gold)"/>
+      <ellipse cx="400" cy="204" rx="20" ry="16" fill="url(#v2Gold)"/>
+      <ellipse cx="484" cy="202" rx="22" ry="17" fill="url(#v2Gold)"/>
+    </g>
+    <!-- Спиральный завиток на верхнем правом луче X -->
+    <path d="M 484,116 C 492,108 504,114 498,124 C 494,130 486,126 490,120" fill="none" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <!-- Прозрачный шильдик с яркой светящейся надписью MUSCRIPTOR STUDIO -->
+  <g transform="translate(270,268)">
+    <path d="M-136,-13 H136 A6,6 0 0 1 142,-7 V7 A6,6 0 0 1 136,13 H-136 A6,6 0 0 1 -142,7 V-7 A6,6 0 0 1 -136,-13 Z" fill="#050814" fill-opacity="0.18" stroke="#67e8f9" stroke-width="1.8"/>
+    <text x="0" y="4.8" text-anchor="middle" font-family="Segoe UI, Trebuchet MS, sans-serif" font-size="14.5" font-weight="900" letter-spacing="2.4" fill="url(#v2BadgeText)" stroke="#050814" stroke-width="2.6" paint-order="stroke">MUSCRIPTOR STUDIO</text>
+  </g>
+</svg>__
+Вариант 2 (более объёмный контур, завиток на X, яркая надпись на прозрачном шильдике): assets\jinx_logo_v2.svg
