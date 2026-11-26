@@ -11,9 +11,11 @@ JINX MuScriptor Studio is a standalone desktop workstation and batch CLI tool po
 ## Download (Portable - No Installation Required)
 Choose the edition that fits your studio workflow (latest release: **`v.0.1.0a`**):
 | Edition | Archive | Size | Description |
-| :--- | :--- | :--- | :--- |
-| **Studio Full (WinAPI GUI + CLI)** | [**Download Studio Full (.ZIP)**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases/download/v.0.1.0a/JINX-MuScriptor-Studio-Full.zip) | ~197 MB | Complete Windows desktop workstation with native WinAPI windowing interface, visual editors, multi-instrument presets, and embedded CLI. |
-| **CLI Mini (Console)** | [**Download CLI Mini (.ZIP)**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases/download/v.0.1.0a/JINX-MuScriptor-CLI-Mini.zip) | ~160 MB | Lightweight standalone command-line tool for fast batch Audio-to-MIDI conversion and studio automation scripts. |
+| :--- | :--- | :---: | :--- |
+| **Studio Full (WinAPI GUI + CLI)** | [**Download Studio Full (.7Z)**](https://sourceforge.net/projects/jinx-muscriptor-studio/files/JINX-MuScriptor-Studio-Full.7z/download) | ~135 MB | Complete Windows desktop workstation with native WinAPI windowing interface, visual editors, multi-instrument presets, and embedded CLI. |
+| **CLI Mini (Console)** | *Syncing on SourceForge* ([.zip mirror on Website](https://jinx-muscriptor-studio.netlify.app/)) | ~160 MB | Lightweight standalone command-line tool for fast batch Audio-to-MIDI conversion and studio automation scripts. |
+
+
 ### Quick Start
 1. Download and extract the .zip archive to any directory (avoid protected system folders like C:\Program Files).
 2. Launch **JINX_MuScriptor_Studio.exe** (for the full native WinAPI workstation) or **muscriptor_cli.exe** (for command-line batch processing).
@@ -38,4 +40,10 @@ This release is currently in **Public Alpha (.0.1.0a)**. If you encounter an is
 ## License & Copyright
 Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.  
 © 2026 **JINX Console Ltd.** All rights reserved.
+
+
+
+
+
+
 
