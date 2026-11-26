@@ -1,0 +1,21 @@
+﻿# Секреты и локальные настройки
+HF_TOKEN.txt
+config/saved_uri.txt
+config/env.ini
+config/prefs.cfg
+config/window.cfg
+# Тяжёлые бинарники и окружения (идут в Releases)
+runtime/
+models/
+bin/
+soundfonts/
+*.exe
+*.dll
+*.sf3
+# Бэкапы, архивы и временные файлы
+*.7z
+*.zip
+TEMP.PS1
+patch_lang.ps1
+__*
+__pycache__/

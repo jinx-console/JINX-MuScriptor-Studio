@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JINX MuScriptor CLI — Справочник</title>
+<style>
+  :root { --bg:#0f131a; --card:#171d28; --alt:#1f2736; --brd:#2b3548; --txt:#e6ecf5; --mut:#94a3b8; --gold:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--txt); line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:30px 22px 60px; }
+  header { background:linear-gradient(135deg,#171d28,#1e1b38); border:1px solid var(--brd); border-radius:14px; padding:26px 30px; margin-bottom:22px; }
+  .badge { display:inline-block; background:rgba(59,130,246,.16); color:#60a5fa; border:1px solid rgba(59,130,246,.4); border-radius:99px; padding:3px 12px; font-size:12px; font-weight:600; margin-bottom:10px; }
+  h1 { margin:0 0 8px; font-size:25px; }
+  h2 { margin:0 0 14px; font-size:18px; color:#93c5fd; border-bottom:1px solid var(--brd); padding-bottom:8px; }
+  .card { background:var(--card); border:1px solid var(--brd); border-radius:12px; padding:22px 26px; margin-bottom:20px; }
+  .mut { color:var(--mut); font-size:13.5px; }
+  pre { background:#0b0e14; border:1px solid var(--brd); border-radius:8px; padding:14px 16px; overflow-x:auto; font-family:Consolas,monospace; font-size:13.5px; color:#e2e8f0; margin:10px 0 0; }
+  code { font-family:Consolas,monospace; background:var(--alt); padding:2px 6px; border-radius:5px; color:var(--gold); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--brd); vertical-align:top; }
+  th { color:#93c5fd; background:var(--alt); }
+  tr:last-child td { border-bottom:none; }
+  .bar { display:flex; gap:8px; align-items:center; margin:12px 0 14px; background:#0b0e14; border:1px solid var(--brd); border-radius:8px; padding:8px 12px; }
+  .bar input { flex:1; background:transparent; border:none; color:var(--gold); font-family:Consolas,monospace; font-size:13.5px; outline:none; }
+  .btn { background:#2563eb; color:#fff; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn:hover { background:#1d4ed8; }
+  .btn.alt { background:#334155; }
+  .btn.alt:hover { background:#475569; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:8px; }
+  .item { background:var(--alt); border:1px solid var(--brd); border-radius:7px; padding:8px 12px; font-family:Consolas,monospace; font-size:13px; color:#38bdf8; cursor:pointer; transition:.15s; }
+  .item:hover { border-color:#60a5fa; background:#263144; }
+  .item.sel { border-color:#3b82f6; background:rgba(59,130,246,.24); color:#fff; }
+  footer { text-align:center; color:var(--mut); font-size:12.5px; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">JINX MuScriptor Studio · CLI Utility</div>
+    <h1>jinx-cli.exe — Пакетный перевод Audio → MIDI</h1>
+    <p class="mut" style="margin:0">Автономная консольная утилита для одиночной и массовой транскрипции аудиозаписей на базе модели MuScriptor (Kyutai &amp; Mirelo).</p>
+  </header>
+
+  <div class="card">
+    <h2>1. Быстрый старт</h2>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>Drag &amp; Drop:</b> перетащите аудиофайл или целую папку с альбомом прямо на значок <code>jinx-cli.exe</code> в Проводнике.</li>
+      <li><b>Терминал:</b> <code>jinx-cli.exe &lt;файл_или_папка&gt; [параметры]</code></li>
+      <li><b>Поддерживаемые форматы:</b> <code>.mp3</code>, <code>.wav</code>, <code>.flac</code>, <code>.ogg</code>, <code>.m4a</code>, <code>.aac</code>, <code>.opus</code>, <code>.wma</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2. Поддерживаемые ключи и параметры</h2>
+    <table>
+      <tr><th style="width:24%">Ключ</th><th style="width:20%">Значения</th><th>Описание</th></tr>
+      <tr><td><code>-o</code>, <code>--output</code></td><td><code>&lt;папка&gt;</code></td><td>Папка для сохранения <code>.mid</code> (по умолчанию рядом с исходным треком).</td></tr>
+      <tr><td><code>-m</code>, <code>--model</code></td><td><code>small</code> | <code>medium</code> | <code>large</code></td><td>Размер модели: <b>small</b> (быстрая, CPU), <b>medium</b> (баланс), <b>large</b> (максимальная точность, GPU).</td></tr>
+      <tr><td><code>-w</code>, <code>--models-dir</code></td><td><code>&lt;dir&gt;</code></td><td>Custom folder path with cached HuggingFace model weights (overrides default <code>models\</code>).</td></tr>
+      <tr><td><code>-d</code>, <code>--device</code></td><td><code>auto</code> | <code>cpu</code> | <code>cuda</code></td><td>Устройство вычислений. <code>auto</code> выбирает NVIDIA CUDA при наличии, иначе CPU.</td></tr>
+      <tr><td><code>--dtype</code></td><td><code>float32</code> | <code>float16</code></td><td>Точность вычислений. <code>float16</code> ускоряет работу на современных GPU NVIDIA.</td></tr>
+      <tr><td><code>--cfg</code>, <code>--cfg-coef</code></td><td><code>1.0</code> | <code>2.0</code></td><td>Усиление разделения партий (<code>2.0</code> рекомендуется при использовании фильтра инструментов).</td></tr>
+      <tr><td><code>-q</code>, <code>--quantize</code></td><td>Флаг</td><td>Привязка нот к ритмической сетке (удобно для DAW и нотных редакторов).</td></tr>
+      <tr><td><code>-i</code>, <code>--instruments</code></td><td><code>"id1,id2,..."</code></td><td>Ограничивает распознавание только выбранными инструментами.</td></tr>
+      <tr><td><code>-s</code>, <code>--skip-existing</code></td><td>Флаг</td><td>Пропускает треки, для которых <code>.mid</code> уже создан.</td></tr>
+      <tr><td><code>--docs</code>, <code>--html</code></td><td>Флаг</td><td>Открывает этот справочник в браузере.</td></tr>
+      <tr><td><code>-h</code>, <code>--help</code></td><td>Флаг</td><td>Показывает краткую справку в консоли.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. Примеры команд</h2>
+    <pre>jinx-cli.exe "D:\Music\song.mp3"
+jinx-cli.exe "D:\Music\Album" -o "D:\MIDI" --model large --device cuda --dtype float16
+jinx-cli.exe "D:\Music\Archive" -o "D:\MIDI" --skip-existing
+jinx-cli.exe "D:\Mix.wav" --instruments "distorted_electric_guitar,electric_bass,drums" --cfg 2.0 --quantize</pre>
+  </div>
+
+  <div class="card">
+    <h2>4. Доступные идентификаторы для флага <code>--instruments</code></h2>
+    <p class="mut" style="margin:0">Наведите курсор на карточку для подсказки на русском. Кликайте по нужным инструментам, чтобы собрать готовый флаг через запятую:</p>
+    <div class="bar">
+      <input id="resBox" type="text" readonly value='--instruments "acoustic_piano,acoustic_guitar,voice"'>
+      <button class="btn" id="btnCopy" onclick="copyRes()">Копировать</button>
+      <button class="btn alt" onclick="clearSel()">Сбросить</button>
+    </div>
+    <div id="instGrid" class="grid"></div>
+  </div>
+
+  <footer>JINX MuScriptor Studio · Транскрипция выполнена на базе открытой модели MuScriptor (Kyutai &amp; Mirelo)</footer>
+</div>
+<script>
+const list = [
+  ["acoustic_piano","Акустическое пианино"],
+  ["electric_piano","Электропиано"],
+  ["organ","Орган"],
+  ["acoustic_guitar","Акустическая гитара"],
+  ["clean_electric_guitar","Чистая электрогитара"],
+  ["distorted_electric_guitar","Дисторшн гитара"],
+  ["acoustic_bass","Акустический бас"],
+  ["electric_bass","Электробас"],
+  ["violin","Скрипка"],
+  ["viola","Альт"],
+  ["cello","Виолончель"],
+  ["contrabass","Контрабас"],
+  ["orchestral_harp","Оркестровая арфа"],
+  ["string_ensemble","Струнный ансамбль"],
+  ["trumpet","Труба"],
+  ["trombone","Тромбон"],
+  ["tuba","Туба"],
+  ["french_horn","Валторна"],
+  ["brass_section","Медная духовая секция"],
+  ["flutes","Флейты"],
+  ["clarinet","Кларнет"],
+  ["oboe","Гобой"],
+  ["english_horn","Английский рожок"],
+  ["bassoon","Фагот"],
+  ["soprano_and_alto_sax","Сопрано / Альт-саксофон"],
+  ["tenor_sax","Тенор-саксофон"],
+  ["baritone_sax","Баритон-саксофон"],
+  ["drums","Ударная установка"],
+  ["chromatic_percussion","Хроматическая перкуссия"],
+  ["timpani","Литавры"],
+  ["voice","Вокал"],
+  ["synth_lead","Синтезаторный лид"],
+  ["synth_pad","Синтезаторный пэд"],
+  ["synth_strings","Синтезаторные струнные"],
+  ["orchestra_hit","Оркестровый акцент"]
+];
+const sel = new Set();
+const grid = document.getElementById("instGrid");
+const box = document.getElementById("resBox");
+function render() {
+  grid.innerHTML = list.map(([id, ru]) => `<div class="item ${sel.has(id)?'sel':''}" title="${ru}" onclick="toggle('${id}')">${id}</div>`).join("");
+  box.value = sel.size ? `--instruments "${Array.from(sel).join(",")}"` : '--instruments "acoustic_piano,acoustic_guitar,voice"';
+}
+function toggle(id) { sel.has(id) ? sel.delete(id) : sel.add(id); render(); }
+function clearSel() { sel.clear(); render(); }
+function copyRes() {
+  box.select();
+  navigator.clipboard.writeText(box.value);
+  const b = document.getElementById("btnCopy");
+  b.textContent = "Скопировано!";
+  setTimeout(() => b.textContent = "Копировать", 1200);
+}
+render();
+</script>
+</body>
+</html>
