@@ -1,7 +1,7 @@
 ﻿> **Language:** **Русский** | [English](README.en.md) | [中文](README.zh.md)
 
 <div align="center">
-  <img src="assets/social_preview.png" alt="JINX MuScriptor Studio" width="100%">
+  <img src="assets/banner.svg" alt="JINX MuScriptor Studio" width="100%">
 </div>
 
 # JINX MuScriptor Studio
