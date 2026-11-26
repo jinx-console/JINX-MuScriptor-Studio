@@ -1,9 +1,19 @@
-﻿> **Language:** **Русский** | [English](README.en.md) | [中文](README.zh.md)
-
 <div align="center">
-  <img src="assets/banner.svg" alt="JINX MuScriptor Studio" width="100%">
+
+  ### JINX CONSOLE LTD.
+  # JINX MuScriptor Studio
+
+  **Автономная Windows-станция для AI-транскрипции аудио в MIDI, ноты и гитарные табулатуры**
+
+  ![Platform](https://shields.io)
+  ![Stack](https://shields.io)
+  ![AI](https://shields.io)
+  ![RAM](https://shields.io)
+  ![Release](https://shields.io)
+
 </div>
 
+ > **Language:** **Русский** | [English](README.en.md) | [中文](README.zh.md)
 # JINX MuScriptor Studio
 
 **Разработано JINX Console Ltd.**
