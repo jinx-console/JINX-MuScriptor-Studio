@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>MuScriptor Studio - Help</title>
+<style>
+  :root{--bg:#181A20;--surf:#21242C;--brd:#3A3F4C;--txt:#EAEDF4;--mut:#949BAC;--acc:#E03446;}
+  body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--txt); margin:0; padding:28px 16px; }
+  .wrap { max-width:820px; margin:0 auto; background:var(--surf); border:1px solid var(--brd); border-radius:10px; padding:26px 32px; }
+  h1 { margin:0 0 16px; font-size:22px; display:flex; align-items:center; gap:10px; }
+  .dot { width:12px; height:12px; background:var(--acc); display:inline-block; }
+  .sec { padding:16px 18px; border-radius:8px; margin-top:16px; border:1px solid var(--brd); }
+  .sec.active, .sec:target { border-color:var(--acc); box-shadow:0 0 0 2px color-mix(in srgb, var(--acc) 22%, transparent); }
+  h2 { font-size:15px; color:var(--acc); margin:0 0 8px; text-transform:uppercase; }
+  p { margin:0; color:var(--mut); font-size:14px; }
+</style><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<style id="jinx-help-wm-css">
+body {
+    background: var(--bg) !important;
+}
+.jinx-help-img {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 540px;
+    height: 310px;
+    margin-left: -270px;
+    margin-top: -155px;
+    z-index: 0;
+    opacity: 0.62;
+    pointer-events: none;
+}
+.wrap {
+    position: relative;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+/* Единое цельное матовое окно для каждой секции (заголовок + макет + нижняя панель подсказки) */
+.sec {
+    position: relative;
+    border: 2px solid color-mix(in srgb, var(--acc) 55%, var(--brd)) !important;
+    border-radius: 12px !important;
+    padding: 18px 20px !important;
+    margin-top: 20px !important;
+    background: color-mix(in srgb, var(--surf) 84%, transparent) !important;
+    backdrop-filter: blur(12px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.26) !important;
+}
+.mock-win {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border: 1.5px solid color-mix(in srgb, var(--acc) 45%, var(--brd)) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+}
+.mock-win > table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: none !important;
+    background: transparent !important;
+}
+.mock-win > table tr:first-child {
+    background: color-mix(in srgb, var(--surf) 88%, transparent) !important;
+}
+.mock-win > table td, .mock-win > table th {
+    background: transparent !important;
+}
+.mock-win .mb, .mock-win .mb2, .mock-win .mb3, .mock-win button, .mock-win div[style*="background:var(--surf)"] {
+    background: color-mix(in srgb, var(--surf) 86%, transparent) !important;
+}
+#p1-box, #p2-box, #p3-box {
+    background: color-mix(in srgb, var(--bg) 84%, transparent) !important;
+    border-radius: 6px !important;
+}
+pre, code {
+    background: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+}
+</style>
+</head><body>
+<img class="jinx-help-img" src="../assets/jinx_logo.svg" alt="" />
+<div class="wrap">
+  <h1><span class="dot"></span>MuScriptor Studio - Help</h1>
+  <div class='sec' id='page1'>
+  <h2>1. Стартовый экран (Page 1)</h2>
+  <p style='margin-bottom:10px;'>Click any element on the Page 1 mockup to see what it does:</p>
+  <div class="mock-win"><table style='width:100%;border-collapse:collapse;border:1px solid var(--brd);background:var(--bg);'>
+    <tr style='background:var(--surf);border-bottom:1px solid var(--brd);'>
+      <td style='padding:7px 10px;font-weight:700;font-size:13px;'><span style='display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:6px;'></span>MuScriptor Studio</td>
+      <td style='padding:5px 8px;text-align:right;'>
+        <button type='button' class='mb' onclick='p1Hint(this,"help")' style='padding:2px 7px;cursor:pointer;background:var(--bg);color:var(--txt);border:1px solid var(--brd);font-weight:700;'>?</button>
+        <button type='button' class='mb' onclick='p1Hint(this,"lang")' style='padding:2px 7px;cursor:pointer;background:var(--bg);color:var(--txt);border:1px solid var(--brd);'>RU ▾</button>
+        <button type='button' class='mb' onclick='p1Hint(this,"theme")' style='padding:2px 8px;cursor:pointer;background:var(--bg);color:var(--txt);border:1px solid var(--brd);'>Тема ▾</button>
+      </td>
+    </tr>
+    <tr><td colspan='2' style='padding:8px 10px 0;'>
+      <div class='mb' onclick='p1Hint(this,"banner")' style='padding:5px 8px;border:1px dashed var(--brd);background:var(--surf);font-size:12px;color:var(--mut);cursor:pointer;text-align:center;'>⚠ Баннер проверки окружения (<code>config\deps.ini</code>)</div>
+    </td></tr>
+    <tr>
+      <td style='width:50%;padding:10px 6px 12px 10px;vertical-align:top;'>
+        <div class='mb' onclick='p1Hint(this,"audio")' style='padding:12px;border:1px solid var(--brd);background:var(--surf);cursor:pointer;height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;'>
+          <div style='font-size:18px;color:var(--acc);'>🎙</div>
+          <div style='font-weight:700;font-size:13px;margin:4px 0;'>Распознать аудио</div>
+          <div style='font-size:12px;color:var(--mut);'>MP3/WAV/FLAC → разбор нейросетью (Page 2)</div>
+        </div>
+      </td>
+      <td style='width:50%;padding:10px 10px 12px 6px;vertical-align:top;'>
+        <div class='mb' onclick='p1Hint(this,"midi")' style='padding:12px;border:1px solid var(--brd);background:var(--surf);cursor:pointer;height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;'>
+          <div style='font-size:18px;color:var(--acc);'>🎹</div>
+          <div style='font-weight:700;font-size:13px;margin:4px 0;'>Открыть готовый MIDI</div>
+          <div style='font-size:12px;color:var(--mut);'>Загрузка .mid файла сразу в плеер (Page 4)</div>
+        </div>
+      </td>
+    </tr>
+  </table></div>
+  <div id='p1-box' style='margin-top:10px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--bg);font-size:13.5px;'>Нажмите на кнопку или карточку на макете выше.</div>
+  <script>
+    const p1Txt = {
+      help: "<b>Кнопка «?» (F1):</b> открывает справку на текущем языке и в цветах активной темы с переходом к разделу текущей страницы.",
+      lang: "<b>Язык (RU / EN):</b> переключает язык интерфейса из <code>config\\lang.ini</code> и сохраняет выбор в <code>config\\prefs.cfg</code>.",
+      theme: "<b>Тема оформления:</b> применяет палитру из <code>config\\themes.ini</code> и запоминает её при выходе.",
+      banner: "<b>Баннер окружения:</b> при первом запуске проверяет Python, модели и SoundFont из <code>config\\deps.ini</code>; при нехватке компонентов показывает предупреждение.",
+      audio: "<b>Распознать аудио:</b> переход на Page 2 для выбора аудиозаписи и настройки нейросети.",
+      midi: "<b>Открыть готовый MIDI:</b> выбор <code>.mid</code> / <code>.midi</code> файла и мгновенная загрузка в студию (Page 4) без распознавания."
+    };
+    function p1Hint(el, k) {
+      document.querySelectorAll('#page1 .mb').forEach(x => x.style.outline = 'none');
+      el.style.outline = '2px solid var(--acc)';
+      document.getElementById('p1-box').innerHTML = p1Txt[k] || '';
+    }
+  </script>
+</div>
+  <div class='sec' id='page2'>
+  <h2>2. Выбор файла и модели (Page 2)</h2>
+  <p style='margin-bottom:10px;'>Click any element on the Page 2 mockup to see what it does:</p>
+  <div class="mock-win"><table style='width:100%;border-collapse:collapse;border:1px solid var(--brd);background:var(--bg);'>
+    <tr style='background:var(--surf);border-bottom:1px solid var(--brd);'>
+      <td style='padding:6px 10px;'>
+        <button type='button' class='mb2' onclick='p2Hint(this,"home")' style='padding:3px 9px;cursor:pointer;background:var(--bg);color:var(--txt);border:1px solid var(--brd);font-size:12px;'>← На главную</button>
+      </td>
+      <td style='padding:6px 10px;text-align:right;font-size:12px;color:var(--mut);'>Параметры распознавания аудио</td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:10px 12px 6px;'>
+        <div style='font-size:12px;font-weight:700;margin-bottom:4px;'>1. Исходный аудиофайл</div>
+        <div class='mb2' onclick='p2Hint(this,"audio")' style='display:flex;gap:6px;cursor:pointer;'>
+          <div style='flex:1;padding:5px 8px;border:1px solid var(--brd);background:var(--surf);font-size:12px;color:var(--mut);'>C:\Music\track.mp3</div>
+          <div style='padding:5px 10px;border:1px solid var(--brd);background:var(--surf);font-size:12px;font-weight:600;'>Обзор...</div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:6px 12px;'>
+        <div style='font-size:12px;font-weight:700;margin-bottom:4px;'>2. Путь сохранения MIDI</div>
+        <div class='mb2' onclick='p2Hint(this,"out")' style='display:flex;gap:6px;cursor:pointer;'>
+          <div style='flex:1;padding:5px 8px;border:1px solid var(--brd);background:var(--surf);font-size:12px;color:var(--mut);'>C:\Music\track.mid</div>
+          <div style='padding:5px 10px;border:1px solid var(--brd);background:var(--surf);font-size:12px;font-weight:600;'>Обзор...</div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:6px 12px;'>
+        <div style='font-size:12px;font-weight:700;margin-bottom:4px;'>3. Точность и веса нейросети</div>
+        <div class='mb2' onclick='p2Hint(this,"preset")' style='display:flex;gap:6px;cursor:pointer;'>
+          <div style='flex:1;padding:6px 8px;border:1px solid var(--brd);background:var(--surf);font-size:12px;text-align:center;'>Быстро <span style='color:#22c55e;font-weight:700;'>✓</span></div>
+          <div style='flex:1;padding:6px 8px;border:1px solid var(--acc);background:var(--surf);font-size:12px;text-align:center;font-weight:600;'>Баланс <span style='color:#22c55e;font-weight:700;'>✓</span></div>
+          <div style='flex:1;padding:6px 8px;border:1px solid var(--brd);background:var(--surf);font-size:12px;text-align:center;'>Высокая <span style='color:#f59e0b;font-weight:700;'>⬇</span></div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:6px 12px;'>
+        <div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;'>
+          <span style='font-size:12px;font-weight:700;'>4. Фильтр инструментов</span>
+          <button type='button' class='mb2' onclick='p2Hint(this,"clear")' style='padding:2px 7px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:11px;'>✖ Сбросить (Авто)</button>
+        </div>
+        <div class='mb2' onclick='p2Hint(this,"inst")' style='padding:7px 8px;border:1px solid var(--brd);background:var(--surf);font-size:12px;cursor:pointer;'>
+          🥁 Ударные &nbsp;|&nbsp; 🎸 Бас &nbsp;|&nbsp; 🎹 Пианино &nbsp;|&nbsp; ⚡ Guitar &nbsp;|&nbsp; 🎤 Вокал &nbsp;|&nbsp; 🎻 Струнные
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:8px 12px 12px;text-align:right;'>
+        <button type='button' class='mb2' onclick='p2Hint(this,"start")' style='padding:6px 16px;cursor:pointer;background:var(--acc);color:#fff;border:none;font-weight:700;font-size:12.5px;'>▶ Запустить распознавание</button>
+      </td>
+    </tr>
+  </table></div>
+  <div id='p2-box' style='margin-top:10px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--bg);font-size:13.5px;'>Click any element on the Page 2 mockup above.</div>
+  <script>
+    const p2Txt = {
+      home:   "<b>Кнопка «← На главную»:</b> возвращает на стартовый экран (Page 1) без запуска обработки.",
+      audio:  "<b>1. Исходный аудиофайл:</b> выбор аудиозаписи (MP3, WAV, FLAC, OGG). После выбора программа автоматически подставит имя будущего <code>.mid</code> файла в поле ниже.",
+      out:    "<b>2. Путь сохранения MIDI:</b> папка и имя выходного файла <code>.mid</code>. Путь можно отредактировать вручную или выбрать через кнопку «Обзор...».",
+      preset: "<b>3. Точность и веса нейросети:</b> выбор модели (Быстро / Баланс / Высокая точность). Зелёная галочка <b style='color:#22c55e;'>✓</b> означает, что веса модели уже скачаны; значок <b style='color:#f59e0b;'>⬇</b> — веса загрузятся автоматически при старте.",
+      clear:  "<b>Кнопка «✖ Сбросить (Авто)»:</b> снимает выделение со всех тегов инструментов, переводя нейросеть в режим полного автоопределения всех партий в треке.",
+      inst:   "<b>4. Фильтр инструментов:</b> кликабельные теги позволяют ограничить распознавание только выбранными инструментами (например, только вокал и гитара). Если ничего не выбрано — распознаются все партии.",
+      start:  "<b>Кнопка «▶ Запустить распознавание»:</b> запускает нейросетевой анализ аудио и переводит на экран прогресса (Page 3)."
+    };
+    function p2Hint(el, k) {
+      document.querySelectorAll('#page2 .mb2').forEach(x => x.style.outline = 'none');
+      el.style.outline = '2px solid var(--acc)';
+      document.getElementById('p2-box').innerHTML = p2Txt[k] || '';
+    }
+  </script>
+</div>
+  <div class='sec' id='page3'>
+  <h2>3. Transcription Progress (Page 3)</h2>
+  <p style='margin-bottom:10px;'>Click any element on the Page 3 mockup to see what it does:</p>
+  <div class="mock-win"><table style='width:100%;border-collapse:collapse;border:1px solid var(--brd);background:var(--bg);'>
+    <tr style='background:var(--surf);border-bottom:1px solid var(--brd);'>
+      <td style='padding:6px 10px;'>
+        <button type='button' class='mb3' onclick='p3Hint(this,"back")' style='padding:3px 9px;cursor:pointer;background:var(--bg);color:var(--txt);border:1px solid var(--brd);font-size:12px;'>← Back to Settings</button>
+      </td>
+      <td style='padding:6px 10px;text-align:right;font-size:12px;color:var(--mut);'>File: track.mp3 • Mode: balanced</td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:10px 12px 6px;'>
+        <div class='mb3' onclick='p3Hint(this,"prog")' style='padding:8px 10px;border:1px solid var(--brd);background:var(--surf);cursor:pointer;'>
+          <div style='display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;'>
+            <span>Stage: Separating tracks and transcribing notes...</span>
+            <span style='color:var(--mut);font-family:Consolas,monospace;'>00:18</span>
+          </div>
+          <div style='height:8px;background:var(--bg);border:1px solid var(--brd);overflow:hidden;'>
+            <div style='width:62%;height:100%;background:var(--acc);'></div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:4px 12px 8px;'>
+        <div class='mb3' onclick='p3Hint(this,"log")' style='padding:8px 10px;border:1px solid var(--brd);background:#14161c;color:#d7dee8;font-family:Consolas,monospace;font-size:11.5px;cursor:pointer;line-height:1.45;'>
+          <div>[INFO] Initializing MuScriptor neural model...</div>
+          <div style='color:#4ade80;'>[OK] Tracks separated, transcribing into MIDI...</div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan='2' style='padding:4px 12px 12px;'>
+        <div style='display:flex;justify-content:space-between;gap:6px;'>
+          <div style='display:flex;gap:6px;'>
+            <button type='button' class='mb3' onclick='p3Hint(this,"stop")' style='padding:5px 10px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:12px;'>⏹ Stop</button>
+            <button type='button' class='mb3' onclick='p3Hint(this,"retry")' style='padding:5px 10px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:12px;'>↻ Retry / Configure</button>
+          </div>
+          <button type='button' class='mb3' onclick='p3Hint(this,"player")' style='padding:5px 14px;cursor:pointer;background:var(--acc);color:#fff;border:none;font-weight:700;font-size:12px;'>🎹 Open in Player</button>
+        </div>
+      </td>
+    </tr>
+  </table></div>
+  <div id='p3-box' style='margin-top:10px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--bg);font-size:13.5px;'>Click any element on the Page 3 mockup above.</div>
+  <script>
+    const p3Txt = {
+      back:   "<b>Button «← Back to Settings»:</b> stops the current transcription process (if running) and returns to Page 2 to change the file or model.",
+      prog:   "<b>Progress Bar, Status & Timer:</b> displays the current AI stage, overall completion percentage, and elapsed time.",
+      log:    "<b>Mini-Console (Log):</b> streams real-time technical output - green indicates completed steps, red indicates errors or cancellation.",
+      stop:   "<b>Button «⏹ Stop»:</b> forcefully terminates the background transcription process.",
+      retry:  "<b>Button «↻ Retry / Configure»:</b> restarts transcription, or opens the environment manager if any dependencies are missing.",
+      player: "<b>Button «🎹 Open in Player»:</b> opens the Studio Player & Piano Roll (Page 4) with the transcribed MIDI and linked original audio."
+    };
+    function p3Hint(el, k) {
+      document.querySelectorAll('#page3 .mb3').forEach(x => x.style.outline = 'none');
+      el.style.outline = '2px solid var(--acc)';
+      document.getElementById('p3-box').innerHTML = p3Txt[k] || '';
+    }
+  </script>
+</div>
+  <div class="sec" id="page4"><h2>4. Studio Player & Piano Roll (Page 4)</h2><p style="margin-bottom:8px">Click any element on the mockup (switch between <b>Piano Roll</b>, <b>Guitar</b>, and <b>Sheet</b>):</p><div class="mock-win" style="border:1px solid var(--brd);background:var(--bg)"><div style="display:flex;justify-content:space-between;padding:6px 8px;background:var(--surf);border-bottom:1px solid var(--brd);gap:4px;flex-wrap:wrap"><div style="display:flex;gap:4px"><button class="mb4" onclick="p4H(this,'back')">← Back</button><button class="mb4 p4m" style="background:var(--acc);color:#fff;font-weight:700" onclick="p4M(this,'pr')">Piano Roll</button><button class="mb4 p4m" onclick="p4M(this,'gt')">Guitar</button><button class="mb4 p4m" onclick="p4M(this,'sh')">Sheet</button></div><div style="display:flex;gap:4px"><button class="mb4" onclick="p4H(this,'zoom')">🔍 +/-</button><button class="mb4" onclick="p4H(this,'reset')">⟲ Reset View</button><button class="mb4" onclick="p4H(this,'aim')">🎯 Jump to Cursor</button><button class="mb4" style="background:var(--acc);color:#fff;font-weight:700" onclick="p4H(this,'exp')">Export →</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--surf);border-bottom:1px solid var(--brd);font-size:11.5px;gap:6px;flex-wrap:wrap"><div><button class="mb4" style="background:var(--acc);color:#fff" onclick="p4H(this,'play')">▶ Play</button> <button class="mb4" onclick="p4H(this,'play')">⏹ Stop</button> <span style="color:var(--mut)">00:14/03:20</span></div><label class="mb4" onclick="p4H(this,'mix')" style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--brd);cursor:pointer"><span>MIDI</span><input type="range" min="0" max="100" value="50" style="width:68px;accent-color:var(--acc);cursor:pointer"><span>Orig.</span></label><label class="mb4" onclick="p4H(this,'ears')" style="display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--brd);cursor:pointer"><input type="checkbox" checked style="accent-color:var(--acc)"><span>🎧 Split Ears</span></label></div><div style="display:flex"><div style="width:32%;padding:6px;background:var(--surf);border-right:1px solid var(--brd);font-size:11.5px"><div class="mb4" onclick="p4H(this,'trk')" style="padding:4px 6px;border:1px solid var(--brd);margin-bottom:4px;cursor:pointer"><b style="color:#3b82f6">■ Guitar</b> [M][S]</div><div class="mb4" onclick="p4H(this,'trk')" style="padding:4px 6px;border:1px solid var(--brd);cursor:pointer"><b style="color:#22c55e">■ Bass</b> [M][S]</div></div><div style="flex:1;padding:6px;background:#11141c;position:relative"><div class="mb4" onclick="p4H(this,'cursor')" title="Красный индикатор воспроизведения" style="position:absolute;left:36%;top:2px;bottom:2px;width:2px;background:#ef4444;z-index:5;cursor:pointer"><div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #ef4444;margin-left:-4px"></div></div><div id="v-pr" class="mb4" onclick="p4H(this,'c_pr')" style="height:86px;cursor:pointer"><div style="height:8px;width:45px;background:#3b82f6;margin:10px 0 6px 12px"></div><div style="height:8px;width:65px;background:#3b82f6;margin:0 0 8px 64px"></div><div style="height:8px;width:55px;background:#22c55e;margin:8px 0 6px 24px"></div><div style="height:8px;width:70px;background:#22c55e;margin-left:85px"></div></div><svg id="v-gt" class="mb4" onclick="p4H(this,'c_gt')" style="display:none;width:100%;height:86px;background:#1b1613;cursor:pointer" viewBox="0 0 300 86"><rect x="0" y="6" width="10" height="74" fill="#e2e8f0"/><path d="M55 6V80M105 6V80M155 6V80M205 6V80M255 6V80" stroke="#64748b"/><path d="M10 14H300M10 26H300M10 38H300" stroke="#cbd5e1"/><path d="M10 50H300M10 62H300M10 74H300" stroke="#d97706" stroke-width="1.6"/><circle cx="80" cy="26" r="6" fill="#3b82f6" stroke="#fff"/><circle cx="130" cy="38" r="6" fill="#3b82f6" stroke="#fff"/><circle cx="130" cy="50" r="6" fill="#3b82f6" stroke="#fff"/></svg><svg id="v-sh" class="mb4" onclick="p4H(this,'c_sh')" style="display:none;width:100%;height:86px;background:#f8fafc;cursor:pointer" viewBox="0 0 300 86"><path d="M10 20H290M10 31H290M10 42H290M10 53H290M10 64H290" stroke="#334155"/><text x="12" y="60" font-size="46" fill="#0f172a">𝄞</text><line x1="150" y1="20" x2="150" y2="64" stroke="#64748b"/><ellipse cx="68" cy="53" rx="5" ry="4" fill="#0f172a"/><line x1="73" y1="53" x2="73" y2="26" stroke="#0f172a" stroke-width="1.5"/><ellipse cx="112" cy="42" rx="5" ry="4" fill="#0f172a"/><line x1="117" y1="42" x2="117" y2="16" stroke="#0f172a" stroke-width="1.5"/><ellipse cx="185" cy="36" rx="5" ry="4" fill="#2563eb"/><line x1="190" y1="36" x2="190" y2="12" stroke="#2563eb" stroke-width="1.5"/><ellipse cx="235" cy="48" rx="5" ry="4" fill="#0f172a"/><line x1="240" y1="48" x2="240" y2="22" stroke="#0f172a" stroke-width="1.5"/></svg></div></div></div><div id="p4-box" style="margin-top:8px;padding:8px 10px;border-left:3px solid var(--acc);background:var(--bg);font-size:13px">Click any element on the mockup above.</div><script>const p4D={back:"<b>← Back:</b> stops playback and returns to project/settings.",pr:"<b>Piano Roll:</b> multi-track note matrix by time and pitch.",gt:"<b>Guitar:</b> interactive 6-string fretboard with real-time chord shapes.",sh:"<b>Sheet:</b> classical staff notation for the selected track.",zoom:"<b>Zoom:</b> stretches or compresses the grid horizontally and vertically.",reset:"<b>⟲ Reset View:</b> resets zoom and centers visible notes horizontally and vertically.",aim:"<b>🎯 Jump to Cursor:</b> instantly centers the camera on the red playback indicator.",exp:"<b>Export →:</b> opens Page 5 to save MIDI and render audio.",play:"<b>Play / Stop:</b> synchronized playback of FluidSynth MIDI and original audio.",mix:"<b>Mix Slider (MIDI ↔ Orig.):</b> smoothly blends volume between MIDI synth and original audio.",ears:"<b>🎧 Split Ears Toggle:</b> routes original audio to the left channel and MIDI to the right for easy comparison.",cursor:"<b>Red Playback Indicator:</b> shows current playback position; click the timeline to seek.",trk:"<b>Tracks:</b> Mute [M], Solo [S], and instrument patch selector.",c_pr:"<b>Piano Roll Canvas:</b> displays notes in real time; click timeline to seek.",c_gt:"<b>Guitar Fretboard:</b> highlights active strings and frets during playback.",c_sh:"<b>Musical Staff:</b> displays the melody in standard sheet notation."};function p4H(e,k){document.querySelectorAll("#page4 .mb4").forEach(x=>x.style.outline="none");e.style.outline="2px solid var(--acc)";document.getElementById("p4-box").innerHTML=p4D[k]||""}function p4M(e,m){document.querySelectorAll("#page4 .p4m").forEach(b=>{b.style.background="var(--bg)";b.style.color="var(--txt)";b.style.fontWeight="400"});e.style.background="var(--acc)";e.style.color="#fff";e.style.fontWeight="700";["pr","gt","sh"].forEach(x=>document.getElementById("v-"+x).style.display=(x===m)?"block":"none");p4H(e,m)}</script></div>
+  <div class="sec" id="page5"><h2>5. Export & Project Rendering (Page 5)</h2><p style="margin-bottom:8px">Click any element on the Page 5 mockup to see what it does:</p><div class="mock-win" style="border:1px solid var(--brd);background:var(--bg)"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--surf);border-bottom:1px solid var(--brd)"><button class="mb5" onclick="p5H(this,'back')" style="padding:3px 9px;cursor:pointer;background:var(--bg);color:var(--txt);border:1px solid var(--brd);font-size:12px">← Back to Studio</button><span style="font-size:12px;color:var(--mut)">Export MIDI & Audio</span></div><div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="mb5" onclick="p5H(this,'mode')" style="padding:5px 10px;cursor:pointer;background:var(--acc);color:#fff;border:none;font-weight:700;font-size:12px">MIDI + Audio</button><button class="mb5" onclick="p5H(this,'mode')" style="padding:5px 10px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:12px">MIDI Only</button><button class="mb5" onclick="p5H(this,'mode')" style="padding:5px 10px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:12px">Audio Only</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="mb5" onclick="p5H(this,'fmt')" style="padding:4px 9px;cursor:pointer;background:var(--acc);color:#fff;border:none;font-size:11.5px;font-weight:700">WAV 16-bit</button><button class="mb5" onclick="p5H(this,'fmt')" style="padding:4px 9px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:11.5px">WAV 24-bit</button><button class="mb5" onclick="p5H(this,'fmt')" style="padding:4px 9px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:11.5px">MP3</button><button class="mb5" onclick="p5H(this,'fmt')" style="padding:4px 9px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:11.5px">OGG</button><span class="mb5" onclick="p5H(this,'br')" style="padding:4px 8px;border:1px solid var(--brd);background:var(--surf);font-size:11.5px;cursor:pointer">Bitrate: 320 kbps • ~ 18.4 MB</span></div><div style="display:flex;justify-content:space-between;gap:8px;padding-top:4px"><button class="mb5" onclick="p5H(this,'browse')" style="padding:5px 12px;cursor:pointer;background:var(--surf);color:var(--txt);border:1px solid var(--brd);font-size:12px">📂 Browse Folder...</button><button class="mb5" onclick="p5H(this,'render')" style="padding:5px 16px;cursor:pointer;background:var(--acc);color:#fff;border:none;font-weight:700;font-size:12px">Save / Render</button></div></div></div><div id="p5-box" style="margin-top:8px;padding:8px 10px;border-left:3px solid var(--acc);background:var(--bg);font-size:13px">Click any element on the Page 5 mockup above.</div><script>const p5D={back:"<b>← Back to Studio:</b> returns to Piano Roll (Page 4) keeping all track and mixer settings.",mode:"<b>Export Mode (MIDI + Audio / MIDI Only / Audio Only):</b> saves multi-track .mid (with updated patches & Mute/Solo) and/or rendered audio.",fmt:"<b>Audio Format (WAV 16/24-bit, MP3, OGG):</b> chooses FluidSynth render format - lossless WAV for DAWs or compressed MP3/OGG.",br:"<b>Bitrate & Size Estimate:</b> sets stream quality (128-320 kbps) and estimates output file size.",browse:"<b>📂 Browse Folder...:</b> opens folder picker for exported files.",render:"<b>Save / Render:</b> starts exporting selected formats and opens the output folder when finished."};function p5H(e,k){document.querySelectorAll("#page5 .mb5").forEach(x=>x.style.outline="none");e.style.outline="2px solid var(--acc)";document.getElementById("p5-box").innerHTML=p5D[k]||""}</script></div>
+  <div style="height:55vh"></div>
+</div><script>
+  const p = new URLSearchParams(location.search);
+  ['bg','surf','brd','txt','mut','acc'].forEach(k => { if (p.get(k)) document.documentElement.style.setProperty('--'+k, '#'+p.get(k)); });
+  function go() {
+    const id = (location.hash||'').replace('#','').toLowerCase();
+    document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+    const el = id && document.getElementById(id);
+    if (el) { el.classList.add('active'); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }
+  addEventListener('DOMContentLoaded', go); addEventListener('hashchange', go);
+</script></body></html>

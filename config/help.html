@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>MuScriptor Studio — Справка и горячие клавиши</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f6f9; color: #1b1d24; margin: 0; padding: 32px; }
+  .wrap { max-width: 800px; margin: 0 auto; background: #fff; border: 1px solid #d7dbe4; border-radius: 8px; padding: 28px 32px; }
+  h1 { margin: 0 0 6px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 12px; height: 12px; background: #c81e32; display: inline-block; }
+  .sub { color: #6e7482; font-size: 14px; margin-bottom: 20px; }
+  .sec { padding: 14px 16px; border-radius: 6px; margin-top: 18px; border: 1px solid transparent; transition: 0.2s; }
+  .sec:target { background: #fff8f8; border-color: #c81e32; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px; color: #c81e32; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 9px 8px; border-bottom: 1px solid #f0f2f6; font-size: 14px; }
+  td:first-child { width: 250px; font-weight: 600; }
+  kbd { background: #eceef3; border: 1px solid #cfd4e0; border-radius: 4px; padding: 2px 7px; font-family: Consolas, monospace; font-size: 12.5px; color: #1b1d24; }
+</style>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<style id="jinx-help-wm-css">
+body {
+    background: var(--bg) !important;
+}
+.jinx-help-img {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 540px;
+    height: 310px;
+    margin-left: -270px;
+    margin-top: -155px;
+    z-index: 0;
+    opacity: 0.62;
+    pointer-events: none;
+}
+.wrap {
+    position: relative;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+/* Единое цельное матовое окно для каждой секции (заголовок + макет + нижняя панель подсказки) */
+.sec {
+    position: relative;
+    border: 2px solid color-mix(in srgb, var(--acc) 55%, var(--brd)) !important;
+    border-radius: 12px !important;
+    padding: 18px 20px !important;
+    margin-top: 20px !important;
+    background: color-mix(in srgb, var(--surf) 84%, transparent) !important;
+    backdrop-filter: blur(12px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.26) !important;
+}
+.mock-win {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border: 1.5px solid color-mix(in srgb, var(--acc) 45%, var(--brd)) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+}
+.mock-win > table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: none !important;
+    background: transparent !important;
+}
+.mock-win > table tr:first-child {
+    background: color-mix(in srgb, var(--surf) 88%, transparent) !important;
+}
+.mock-win > table td, .mock-win > table th {
+    background: transparent !important;
+}
+.mock-win .mb, .mock-win .mb2, .mock-win .mb3, .mock-win button, .mock-win div[style*="background:var(--surf)"] {
+    background: color-mix(in srgb, var(--surf) 86%, transparent) !important;
+}
+#p1-box, #p2-box, #p3-box {
+    background: color-mix(in srgb, var(--bg) 84%, transparent) !important;
+    border-radius: 6px !important;
+}
+pre, code {
+    background: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+}
+</style>
+</head>
+<body>
+<img class="jinx-help-img" src="../assets/jinx_logo.svg" alt="" />
+<div class="wrap">
+  <h1><span class="dot"></span>MuScriptor Studio — Справка по управлению</h1>
+  <div class="sub">Нажмите <kbd>F1</kbd> или кнопку <kbd>?</kbd> в правом верхнем углу на любом экране, чтобы открыть нужный раздел.</div>
+
+  <div class="sec" id="page1">
+    <h2>1. Стартовый экран (Page 1)</h2>
+    <table>
+      <tr><td>Распознать аудио</td><td>Переход к выбору MP3/WAV-файла и настройке нейросети</td></tr>
+      <tr><td>Открыть готовый MIDI</td><td>Мгновенная загрузка существующего .mid файла в студию (Page 4)</td></tr>
+    </table>
+  </div>
+
+  <div class="sec" id="page2">
+    <h2>2. Выбор файла и инструментов (Page 2)</h2>
+    <table>
+      <tr><td>Выбор файла</td><td>Укажите аудиозапись для разбора на нотные партии</td></tr>
+      <tr><td>Модель нейросети</td><td>Выбор баланса скорости и точности (tiny — быстро, medium/large — максимально точно)</td></tr>
+    </table>
+  </div>
+
+  <div class="sec" id="page3">
+    <h2>3. Процесс распознавания (Page 3)</h2>
+    <table>
+      <tr><td>Лог и прогресс</td><td>Отображение этапов работы нейросети в реальном времени</td></tr>
+    </table>
+  </div>
+
+  <div class="sec" id="page4">
+    <h2>4. Студийный плеер и пиано-ролл (Page 4)</h2>
+    <table>
+      <tr><td><kbd>Space</kbd> (Пробел)</td><td>Старт или пауза воспроизведения</td></tr>
+      <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>Перейти в самое начало (0:00) или в конец трека</td></tr>
+      <tr><td><kbd>F</kbd> или клик по <kbd>🎯</kbd> / времени</td><td>Вернуть камеру к красной полоске индикатора</td></tr>
+      <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Сдвиг синхронизации нот относительно аудио на ±50 мс</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>0</kbd></td><td>Сбросить сдвиг синхронизации в 0 мс</td></tr>
+      <tr><td><kbd>Колесо мыши</kbd></td><td>Плавная горизонтальная прокрутка по времени</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>Колесо</kbd></td><td>Горизонтальный зум (масштаб времени и длительности нот)</td></tr>
+      <tr><td><kbd>Shift</kbd> + <kbd>Колесо</kbd></td><td>Вертикальный зум (высота строк и кубиков нот)</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>Колесо</kbd></td><td>Прокрутка вверх и вниз по октавам</td></tr>
+      <tr><td><kbd>ЛКМ</kbd> по шкале / треугольнику</td><td>Перемотка и перетаскивание красного курсора (с прокруткой у краёв)</td></tr>
+    </table>
+  </div>
+</div>
+
+
+
+
+  <div style="height: 55vh;"></div>
+</div>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const targetId = "page1";
+    if (targetId) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.style.background = '#fff8f8';
+        el.style.borderColor = '#c81e32';
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
+</script>
+</body>
+</html>
