@@ -24,30 +24,45 @@
 
 ---
 
-**JINX MuScriptor Studio** is a portable desktop workstation and batch CLI tool powered by the **MuScriptor** neural transcription engine. Built on **PowerShell** with a lightweight native **WinAPI** windowing interface (zero Chromium/Electron overhead), it converts polyphonic and monophonic audio tracks (.mp3, .wav, .flac, .ogg, .m4a) into editable multi-track MIDI arrangements, standard sheet music, and interactive 6-string guitar fretboard tabs.
+**JINX MuScriptor Studio** is a portable desktop workstation for Windows powered by the **MuScriptor** neural transcription engine. Built on **PowerShell** with a lightweight native **WinAPI** windowing interface (zero Chromium/Electron overhead), it converts polyphonic and monophonic audio tracks (.mp3, .wav, .flac, .ogg, .m4a) into editable multi-track MIDI arrangements, standard sheet music, and interactive 6-string guitar fretboard tabs.
 
 > [!NOTE]
 > **100% Offline & Private:** All neural network weights and the **FluidSynth** engine run locally on your workstation (CPU or NVIDIA CUDA) — zero subscriptions and zero cloud uploads.
 
 ---
 
-## Download (Portable)
+## Download & Setup (Portable)
 
 Current release: **0.1.0-alpha** — no installer required, simply extract and run.
 
-| Edition | Download | Size | Description |
-| :--- | :--- | :---: | :--- |
-| **Studio Full** *(GUI + CLI)* | [**GitHub Releases**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) / [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) | ~135 MB | **Recommended.** Complete workstation with native WinAPI GUI, Piano Roll, Sheet Music, Guitar Fretboard, and embedded CLI. |
-| **CLI Mini** *(Console)* | [**GitHub Releases**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) / [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) | ~160 MB | Lightweight standalone command-line tool for fast batch Audio-to-MIDI conversion and automation scripts. |
+* **Primary Download:** **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)**
+* **Backup Mirror:** **[SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/)**
+
+``text
+JINX-MuScriptor-Studio/
+├── JINX MuScriptor Studio.exe   # Desktop Workstation (WinAPI GUI)
+├── cli/                         # Lightweight CLI utility (also runs standalone with Python)
+├── CORE/                        # PowerShell engine, WinAPI, FluidSynth & sync aligner
+└── config/                      # UI themes, localization & model configurations
+``
+
+> [!TIP]
+> **CLI Included in the Package:** A lightweight command-line utility is bundled in a separate folder inside the distribution. It has a tiny footprint and can also be copied and run standalone on any machine with **Python** installed.
 
 ### Quick Start
 
-1. **Download** the desired archive from **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** and extract it to any folder.
-2. **Launch** <kbd>JINX MuScriptor Studio.exe</kbd> *(graphical workstation)* or <kbd>jinx-cli.exe</kbd> *(command-line interface)*.
-3. **Load** an audio track, pick a neural model (small, medium, or large) and target instruments, then export to .mid, WAV, MP3, or OGG.
+1. **Download** the archive from **[GitHub Releases](\https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** and extract it to any folder *(avoid protected system directories like C:\Program Files)*.
+2. **Launch** the graphical studio or use the bundled CLI for batch processing:
 
-> [!TIP]
-> Avoid extracting the portable build into protected system directories like C:\Program Files so the app can store settings and model caches without administrator privileges.
+``powershell
+# Launch the graphical workstation
+.\JINX MuScriptor Studio.exe
+
+# Batch audio-to-MIDI transcription via CLI
+.\cli\jinx-cli.exe transcribe "track.mp3" -o "track.mid"
+``
+
+3. **Choose** a neural model (small, medium, or large) and target instruments, then export to .mid, WAV, MP3, or OGG.
 
 ---
 
@@ -65,10 +80,12 @@ Current release: **0.1.0-alpha** — no installer required, simply extract and 
 
 ## Minimum System Requirements
 
-* **OS:** Windows 10 / Windows 11 *(64-bit)*
-* **RAM:** 4 GB *(when using the compact small model)*
-* **Disk Space:** ~600 MB free space after extraction
-* **GPU:** Optional *(runs on CPU out of the box; CUDA-compatible NVIDIA GPU accelerates inference)*
+``yaml
+OS:        Windows 10 / Windows 11 (64-bit)
+RAM:       4 GB (when using the compact small model)
+Storage:   ~600 MB free disk space after extraction
+GPU:       Optional (runs on CPU out of the box; NVIDIA CUDA accelerates inference)
+``
 
 ---
 
