@@ -1,36 +1,74 @@
-﻿> **Language:** **Русский** | [English](README.en.md) | [中文](README.zh.md)
+<div align="center">
+
+**Language:** **English** · [Русский](README_ru.md)
+
+<br>
+
+<img src="assets/social_preview.png" alt="JINX MuScriptor Studio" width="100%">
+
 # JINX MuScriptor Studio
-**Автономная Windows-станция для AI-транскрипции аудио в MIDI, ноты и гитарные табулатуры.**  
-*Разработано **JINX Console Ltd.***
-JINX MuScriptor Studio - это портативная настольная рабочая станция и консольный инструмент пакетной обработки на базе нейросети **MuScriptor**. Программа построена на **PowerShell** с лёгким нативным оконным интерфейсом поверх системного **WinAPI** (без тяжеловесных Chromium/Electron-прослоек) и переводит полифонические и монофонические аудиотреки (.mp3, .wav, .flac, .ogg, .m4a) в многодорожечный MIDI, классический нотный стан и гитарные табулатуры - 100% оффлайн без отправки файлов в облако.
+
+**Offline Multi-Instrument Audio-to-MIDI, Sheet Music & Guitar Tablature Workstation for Windows**  
+*Developed by **JINX Console Ltd.***
+
+[![Release](https://img.shields.io/badge/release-v0.1.0--alpha-blue?style=flat-square)](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6?style=flat-square)](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)
+[![Offline](https://img.shields.io/badge/mode-100%25%20Offline-2ea44f?style=flat-square)](#key-architecture--features)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
+
+[Download on GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge Mirror](https://sourceforge.net/projects/jinx-muscriptor-studio/) · [Official Website](https://jinx-muscriptor-studio.netlify.app/)
+
+</div>
+
 ---
-## Скачать (Portable - установка не требуется)
-Выберите подходящую редакцию (актуальная версия: **`v.0.1.0a`**):
-| Редакция | Архив | Размер | Описание |
-| :--- | :--- | :---: | :--- |
-| **Studio Full (WinAPI GUI + CLI)** | [**Скачать Studio Full (.7Z)**](https://sourceforge.net/projects/jinx-muscriptor-studio/files/JINX-MuScriptor-Studio-Full.7z/download) | ~135 МБ | Полная рабочая станция с нативным оконным интерфейсом WinAPI, визуальными редакторами, пресетами инструментов и встроенным CLI *(рекомендуемая)*. |
-| **CLI Mini (Консоль)** | *Синхронизация на SourceForge* ([зеркало .zip на сайте](https://jinx-muscriptor-studio.netlify.app/)) | ~160 МБ | Облегчённая консольная сборка для быстрой пакетной конвертации папок с аудио в MIDI. |
-### Быстрый старт
-1. Скачайте архив **.7z** и распакуйте его в любую удобную папку (избегайте системных каталогов вроде C:\Program Files).
-2. Запустите **JINX_MuScriptor_Studio.exe** (для полной версии с нативным интерфейсом WinAPI) или **muscriptor_cli.exe** (для пакетной обработки в терминале).
-3. Загрузите аудиотрек, выберите целевые инструменты или пресет и запустите AI-транскрипцию.
+
+**JINX MuScriptor Studio** is a standalone portable desktop workstation and batch CLI tool powered by the **MuScriptor** neural transcription engine. Built on **PowerShell** with a lightweight native **WinAPI** windowing interface (zero Chromium/Electron overhead), it converts polyphonic and monophonic audio tracks (.mp3, .wav, .flac, .ogg, .m4a) into editable multi-track MIDI arrangements, standard sheet music, and interactive 6-string guitar fretboard tabs — **100% offline** with zero subscriptions or cloud dependencies.
+
 ---
-## Архитектура и ключевые возможности
-* **Нативный оконный интерфейс через WinAPI:** прямое использование системных вызовов Windows (P/Invoke) обеспечивает мгновенный запуск, плавную отрисовку и минимальное потребление оперативной памяти.
-* **Ядро и оркестрация на PowerShell:** модульное управление рабочими процессами, маршрутизация пресетов и пакетная очередь файлов реализованы на PowerShell.
-* **Мультинструментальный AI-разбор:** разделение и транскрипция вокала, соло/ритм-гитары, баса, клавишных, синтезаторов и ударных в отдельные MIDI-дорожки.
-* **Ноты и гитарный гриф:** генерация классической нотной записи и 6-струнных гитарных табулатур с автоматическим подбором ладов и струн.
-* **100% оффлайн и конфиденциальность:** все нейросетевые модели и DSP-алгоритмы выполняются локально на вашем ПК (CPU/GPU) - исходные аудиофайлы никуда не передаются.
+
+## Download (Portable — No Installation Required)
+
+Latest builds are hosted on **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** (current release: **0.1.0-alpha**):
+
+| Edition | Download | Size | Description |
+| :--- | :---: | :---: | :--- |
+| **Studio Full** *(WinAPI GUI + CLI)* | [**GitHub Releases**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) | ~135 MB | Complete Windows desktop workstation with native WinAPI GUI, Piano Roll, Sheet Music, Guitar Fretboard, and embedded CLI *(recommended)*. |
+| **CLI Mini** *(Console)* | [**GitHub Releases**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) | ~160 MB | Lightweight standalone command-line tool for fast batch Audio-to-MIDI conversion and studio automation scripts. |
+
+### Quick Start
+
+1. Download the desired archive from **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** and extract it to any folder *(avoid protected system directories like C:\Program Files)*.
+2. Launch **JINX MuScriptor Studio.exe** for the full graphical workstation or **jinx-cli.exe** for command-line batch processing.
+3. Load an audio track, pick a neural model (small, medium, or large) and target instruments, run AI transcription, and export to .mid, WAV, MP3, or OGG.
+
 ---
-## Минимальные системные требования
-* **ОС:** Windows 10 / Windows 11 (64-bit)
-* **ОЗУ:** от 4 ГБ RAM (при выборе компактных моделей)
-* **Место на диске:** ~600 МБ свободного пространства после распаковки
-* **Видеокарта (GPU):** опционально (работает на CPU «из коробки»; видеокарта NVIDIA с поддержкой CUDA ускоряет обработку)
+
+## Key Architecture & Features
+
+* **Native WinAPI Windowing Interface:** Direct system-level Windows UI via WinAPI/P/Invoke and GDI+ delivers instant startup, responsive rendering, and a minimal memory footprint.
+* **PowerShell Core Orchestration:** Modular workflow management, preset routing, automatic timing alignment, and high-speed batch queue processing engineered in PowerShell.
+* **Multi-Instrument AI Transcription:** Separates and transcribes vocals, lead/rhythm guitars, bass, piano/keys, synths, and drums into distinct MIDI tracks (up to 35 instruments).
+* **Interactive Editors & Built-in Synth:** Multi-track Piano Roll, standard musical notation, 6-string guitar fretboard with automatic string/fret mapping, embedded **FluidSynth** synthesizer, and **Split Ears** A/B comparison mode.
+* **100% Offline & Private:** All neural network weights and DSP engines execute locally on your machine (CPU or NVIDIA CUDA) — your audio files never leave your workstation.
+
 ---
-## Обратная связь и баг-репорты (Public Alpha)
-Релиз находится в стадии **Public Alpha (.0.1.0a)**. Если вы столкнулись с ошибкой, особенностью работы WinAPI-интерфейса на вашей сборке Windows или сложным случаем распознавания партий, создайте обращение во вкладке [**Issues**](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues) или свяжитесь с нами через [официальный сайт](https://jinx-muscriptor-studio.netlify.app/).
+
+## Minimum System Requirements
+
+* **OS:** Windows 10 / Windows 11 (64-bit)
+* **RAM:** 4 GB *(when using compact models)*
+* **Disk Space:** ~600 MB free space after extraction
+* **GPU:** Optional *(runs on CPU out of the box; CUDA-compatible NVIDIA GPU accelerates inference)*
+
 ---
-## Лицензия и авторские права
-Распространяется под лицензией **MIT License** (подробнее в файле [LICENSE](LICENSE)).  
+
+## Feedback & Bug Reports (Public Alpha)
+
+This release is currently in **Public Alpha (0.1.0-alpha)**. If you encounter an issue, WinAPI UI anomaly, or transcription edge case, please submit a report in the **[Issues](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)** tab with your Windows build and steps to reproduce.
+
+---
+
+## License & Copyright
+
+Distributed under the **MIT License** — see [LICENSE](LICENSE) for details.  
 © 2026 **JINX Console Ltd.** All rights reserved.
