@@ -38,9 +38,9 @@
 | Редакция | Загрузка | Размер | Назначение |
 | :--- | :--- | :---: | :--- |
 | **Studio Full** *(GUI + CLI)* | [**GitHub Releases**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) / [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) | ~135  | **Рекомендуемая.** Полная станция с нативным интерфейсом WinAPI, пиано-роллом, нотным станом, грифом гитары и CLI. |
-| **CLI Mini** *(онсоль)* | [**GitHub Releases**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) / [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) | ~160  | Облегчённая консольная версия для быстрой пакетной обработки папок с аудио и автоматизации. |
+| **CLI Mini** *(Консоль)* | [**GitHub Releases**](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) / [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) | ~160  | Облегчённая консольная версия для быстрой пакетной обработки папок с аудио и автоматизации. |
 
-### ыстрый старт
+### Быстрый старт
 
 1. **Скачайте** архив со страницы **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** и распакуйте в любую папку.
 2. **Запустите** <kbd>JINX MuScriptor Studio.exe</kbd> *(графическая студия)* или <kbd>jinx-cli.exe</kbd> *(командная строка)*.
