@@ -18,7 +18,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=for-the-badge" alt="License"></a>
 </p>
 
-**[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** · **[SourceForge Mirror](https://sourceforge.net/projects/jinx-muscriptor-studio/)** · **[Official Website](https://jinx-muscriptor-studio.netlify.app/)** · **[Report an Issue](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**
+**[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** · **[SourceForge Mirror](https://sourceforge.net/projects/jinx-muscriptor-studio/)** · **[Official Website](https://jinx-console.github.io/JINX-MuScriptor-Studio/)** · **[Netlify Mirror](https://jinx-muscriptor-studio.netlify.app/)** · **[Report an Issue](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**
 
 </div>
 
@@ -91,6 +91,6 @@ GPU:       Optional (runs on CPU out of the box; NVIDIA CUDA accelerates inferen
 ## Feedback & License
 
 * **Public Alpha (`v0.1.0-alpha`):** If you encounter an issue or UI anomaly, please open a ticket in **[GitHub Issues](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**.
-* **Links:** [GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) · [Official Website](https://jinx-muscriptor-studio.netlify.app/)
+* **Links:** [GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) · [Official Website](https://jinx-console.github.io/JINX-MuScriptor-Studio/) · [Netlify](https://jinx-muscriptor-studio.netlify.app/)
 * **License:** Distributed under the **[MIT License](LICENSE)** · © 2026 **JINX Console Ltd.**
 

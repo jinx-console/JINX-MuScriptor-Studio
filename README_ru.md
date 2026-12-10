@@ -18,7 +18,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=for-the-badge" alt="License"></a>
 </p>
 
-**[Скачать на GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** · **[Зеркало SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/)** · **[Официальный сайт](https://jinx-muscriptor-studio.netlify.app/)** · **[Сообщить об ошибке](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**
+**[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** · **[SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/)** · **[GitHub Pages](https://jinx-console.github.io/JINX-MuScriptor-Studio/)** · **[Netlify](https://jinx-muscriptor-studio.netlify.app/)** · **[Issues](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**
 
 </div>
 
@@ -91,6 +91,6 @@ GPU:       Опционально (работает на CPU; NVIDIA CUDA уск
 ## Обратная связь и лицензия
 
 * **Public Alpha (`v0.1.0-alpha`):** если вы нашли ошибку или хотите предложить улучшение, создайте обращение во вкладке **[GitHub Issues](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**.
-* **Ссылки:** [GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) · [Официальный сайт](https://jinx-muscriptor-studio.netlify.app/)
+* **Ссылки:** [GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) · [Официальный сайт](https://jinx-console.github.io/JINX-MuScriptor-Studio/) · [Netlify](https://jinx-muscriptor-studio.netlify.app/)
 * **Лицензия:** распространяется по лицензии **[MIT License](LICENSE)** · © 2026 **JINX Console Ltd.**
 
