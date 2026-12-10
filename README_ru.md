@@ -58,7 +58,7 @@ JINX-MuScriptor-Studio/
 .\MuScriptor.bat
 
 # Пакетная транскрибация через Python CLI
-python -m muscriptor transcribe "track.mp3" -o "track.mid"
+jinx-cli.exe "C:\Music\Album" -m medium -o ".\midi_out"
 ```
 
 3. **Выберите** модель нейросети (`small`, `medium` или `large`) и нужные инструменты, затем экспортируйте результат в `.mid`, `WAV`, `MP3` или `OGG`.

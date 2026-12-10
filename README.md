@@ -58,7 +58,7 @@ JINX-MuScriptor-Studio/
 .\MuScriptor.bat
 
 # Batch audio-to-MIDI transcription via Python CLI
-python -m muscriptor transcribe "track.mp3" -o "track.mid"
+jinx-cli.exe "C:\Music\Album" -m medium -o ".\midi_out"
 ```
 
 3. **Choose** a neural model (`small`, `medium`, or `large`) and target instruments, then export to `.mid`, `WAV`, `MP3`, or `OGG`.
