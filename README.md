@@ -1,6 +1,6 @@
 <div align="center">
 
-**Language:** **English** · [Русский](README_ru.md)
+**Language:** **English** • [Русский](README_ru.md)
 
 <br>
 
@@ -18,13 +18,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=for-the-badge" alt="License"></a>
 </p>
 
-**[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** · **[SourceForge Mirror](https://sourceforge.net/projects/jinx-muscriptor-studio/)** · **[Official Website](https://jinx-muscriptor-studio.netlify.app/)** · **[Report an Issue](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**
+**[Download on GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** • **[SourceForge Mirror](https://sourceforge.net/projects/jinx-muscriptor-studio/)** • **[Official Website](https://jinx-muscriptor-studio.netlify.app/)**
 
 </div>
 
 ---
 
-**JINX MuScriptor Studio** is a portable desktop workstation for Windows powered by the **MuScriptor** neural transcription engine. Built on **PowerShell** with a lightweight native **WinAPI** windowing interface (zero Chromium/Electron overhead), it converts polyphonic and monophonic audio tracks (`.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a`) into editable multi-track MIDI arrangements, standard sheet music, and interactive 6-string guitar fretboard tabs.
+**JINX MuScriptor Studio** is a portable desktop workstation for Windows powered by the **MuScriptor** neural transcription engine. Built on **PowerShell** with a lightweight native **WinAPI** windowing interface (zero Chromium/Electron overhead), it converts polyphonic and monophonic audio tracks (.mp3, .wav, .flac, .ogg, .m4a) into editable multi-track MIDI arrangements, standard sheet music, and interactive 6-string guitar fretboard tabs.
 
 > [!NOTE]
 > **100% Offline & Private:** All neural network weights and the **FluidSynth** engine run locally on your workstation (CPU or NVIDIA CUDA) — zero subscriptions and zero cloud uploads.
@@ -33,35 +33,36 @@
 
 ## Download & Setup (Portable)
 
-Current release: **`v0.1.0-alpha`** — no installer required. Download the archive from **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** (or **[SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/)**), extract it, and run.
+Current release: **0.1.0-alpha** — no installer required, simply extract and run.
 
-```text
+* **Primary Download:** **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)**
+* **Backup Mirror:** **[SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/)**
+
+``text
 JINX-MuScriptor-Studio/
-├── MuScriptor.bat       # Main launcher (WinAPI Desktop Studio)
-├── TOOLS/               # Lightweight CLI utility (also runs standalone with Python)
-├── CORE/                # PowerShell engine, WinAPI, FluidSynth & sync aligner
-├── PAGES/               # Studio workflow pages
-├── widgets/             # Piano Roll, Track List, Sheet Music & Guitar Fretboard
-└── config/              # UI themes, localization & model configurations
-```
+├── JINX MuScriptor Studio.exe   # Desktop Workstation (WinAPI GUI)
+├── cli/                         # Lightweight CLI utility (also runs standalone with Python)
+├── CORE/                        # PowerShell engine, WinAPI, FluidSynth & sync aligner
+└── config/                      # UI themes, localization & model configurations
+``
 
 > [!TIP]
-> **CLI Included in a Separate Folder:** A lightweight command-line utility is bundled inside the `TOOLS/` directory. It has a tiny footprint and can also be copied and run standalone on any machine with **Python** installed.
+> **CLI Included in the Package:** A lightweight command-line utility is bundled in a separate folder inside the distribution. It has a tiny footprint and can also be copied and run standalone on any machine with **Python** installed.
 
 ### Quick Start
 
-1. **Download** the release archive from **[GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** and extract it to any folder *(avoid protected system directories like `C:\Program Files`)*.
-2. **Launch** the graphical studio by double-clicking <kbd>MuScriptor.bat</kbd>, or run the CLI from terminal:
+1. **Download** the archive from **[GitHub Releases](\https://github.com/jinx-console/JINX-MuScriptor-Studio/releases)** and extract it to any folder *(avoid protected system directories like C:\Program Files)*.
+2. **Launch** the graphical studio or use the bundled CLI for batch processing:
 
-```powershell
+``powershell
 # Launch the graphical workstation
-.\MuScriptor.bat
+.\JINX MuScriptor Studio.exe
 
-# Batch audio-to-MIDI transcription via Python CLI
-python -m muscriptor transcribe "track.mp3" -o "track.mid"
-```
+# Batch audio-to-MIDI transcription via CLI
+.\cli\jinx-cli.exe transcribe "track.mp3" -o "track.mid"
+``
 
-3. **Choose** a neural model (`small`, `medium`, or `large`) and target instruments, then export to `.mid`, `WAV`, `MP3`, or `OGG`.
+3. **Choose** a neural model (small, medium, or large) and target instruments, then export to .mid, WAV, MP3, or OGG.
 
 ---
 
@@ -69,7 +70,7 @@ python -m muscriptor transcribe "track.mp3" -o "track.mid"
 
 | Component | Highlights |
 | :--- | :--- |
-| **Native WinAPI UI** | Direct Windows system calls (`P/Invoke` + `GDI+`) — instant startup, responsive rendering, and minimal RAM usage. |
+| **Native WinAPI UI** | Direct Windows system calls (P/Invoke + GDI+) — instant startup, responsive rendering, and minimal RAM usage. |
 | **PowerShell Core** | Modular orchestration, preset routing, automatic timing alignment, and high-speed batch queue processing. |
 | **Multi-Instrument AI** | Separates and transcribes vocals, lead/rhythm guitars, bass, piano/keys, synths, and drums (up to **35** tracks). |
 | **Interactive Editors** | Multi-track **Piano Roll**, standard **sheet music**, and **6-string guitar fretboard** with automatic string/fret mapping. |
@@ -79,18 +80,16 @@ python -m muscriptor transcribe "track.mp3" -o "track.mid"
 
 ## Minimum System Requirements
 
-```yaml
+``yaml
 OS:        Windows 10 / Windows 11 (64-bit)
 RAM:       4 GB (when using the compact small model)
 Storage:   ~600 MB free disk space after extraction
 GPU:       Optional (runs on CPU out of the box; NVIDIA CUDA accelerates inference)
-```
+``
 
 ---
 
 ## Feedback & License
 
-* **Public Alpha (`v0.1.0-alpha`):** If you encounter an issue or UI anomaly, please open a ticket in **[GitHub Issues](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)**.
-* **Links:** [GitHub Releases](https://github.com/jinx-console/JINX-MuScriptor-Studio/releases) · [SourceForge](https://sourceforge.net/projects/jinx-muscriptor-studio/) · [Official Website](https://jinx-muscriptor-studio.netlify.app/)
-* **License:** Distributed under the **[MIT License](LICENSE)** · © 2026 **JINX Console Ltd.**
-
+* **Public Alpha (0.1.0-alpha):** If you encounter an issue or UI anomaly, please open a ticket in the **[Issues](https://github.com/jinx-console/JINX-MuScriptor-Studio/issues)** tab.
+* **License:** Distributed under the **[MIT License](LICENSE)** • © 2026 **JINX Console Ltd.**
