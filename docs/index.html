@@ -1,192 +1,218 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22https://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#127929;</text></svg>">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JINX MuScriptor Studio — AI Audio-to-MIDI Studio &amp; CLI</title>
+<title>JINX MuScriptor Studio &mdash; Audio-to-MIDI Studio &amp; CLI</title>
 <style>
-  :root {
-    --bg: #0b0e14; --surf: #141923; --surf2: #1b2230; --brd: #283244;
-    --txt: #e8eef7; --mut: #94a3b8; --acc: #3b82f6; --acc2: #a855f7;
+  :root, :root[data-theme="white_black"] {
+    --bg: rgb(255,255,255); --surf: rgb(245,246,249); --surf2: rgb(236,238,243);
+    --brd: rgb(215,219,228); --brd2: rgb(205,210,220);
+    --txt: rgb(27,29,36); --mut: rgb(110,116,130);
+    --acc: rgb(200,30,50); --acc-h: rgb(220,45,65); --acc-txt: rgb(255,255,255);
+    --btn-bg: rgb(234,237,244); --btn-h: rgb(220,225,236);
+    --ok: rgb(22,138,72);
+    --con-bg: rgb(24,26,32); --con-txt: rgb(220,226,236); --con-acc: rgb(74,222,128);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+  :root[data-theme="dark_studio"] {
+    --bg: rgb(24,26,32); --surf: rgb(33,36,44); --surf2: rgb(42,46,56);
+    --brd: rgb(58,63,76); --brd2: rgb(64,70,84);
+    --txt: rgb(234,237,244); --mut: rgb(148,155,172);
+    --acc: rgb(224,52,70); --acc-h: rgb(240,70,88); --acc-txt: rgb(255,255,255);
+    --btn-bg: rgb(38,42,52); --btn-h: rgb(50,55,68);
+    --ok: rgb(34,175,95);
+    --con-bg: rgb(15,17,22); --con-txt: rgb(210,218,230); --con-acc: rgb(52,211,153);
+  }
+  :root[data-theme="warm_paper"] {
+    --bg: rgb(247,243,234); --surf: rgb(239,233,220); --surf2: rgb(231,224,209);
+    --brd: rgb(208,199,182); --brd2: rgb(200,190,172);
+    --txt: rgb(42,38,33); --mut: rgb(118,110,98);
+    --acc: rgb(185,35,48); --acc-h: rgb(205,50,62); --acc-txt: rgb(255,255,255);
+    --btn-bg: rgb(247,243,234); --btn-h: rgb(231,224,209);
+    --ok: rgb(25,130,68);
+    --con-bg: rgb(24,26,32); --con-txt: rgb(220,226,236); --con-acc: rgb(74,222,128);
+  }
+  :root[data-theme="jinx"] {
+    --bg: rgb(28,18,72); --surf: rgb(40,26,98); --surf2: rgb(54,36,126);
+    --brd: rgb(20,218,224); --brd2: rgb(20,218,224);
+    --txt: rgb(255,250,238); --mut: rgb(190,198,238);
+    --acc: rgb(250,196,16); --acc-h: rgb(255,216,64); --acc-txt: rgb(26,16,62);
+    --btn-bg: rgb(16,138,168); --btn-h: rgb(20,178,204);
+    --ok: rgb(34,197,94);
+    --con-bg: rgb(18,11,48); --con-txt: rgb(240,248,255); --con-acc: rgb(34,197,94);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.6; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--txt); line-height: 1.6; }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
-  nav { position: sticky; top: 0; z-index: 50; background: rgba(11,14,20,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--brd); }
-  .nav-in { display: flex; justify-content: space-between; align-items: center; height: 62px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
-  .badge-b { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #fff; padding: 3px 9px; border-radius: 7px; font-size: 12px; }
-  .links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--mut); }
-  .links a:hover { color: #fff; }
-  .lbtn { background: var(--surf2); border: 1px solid var(--brd); color: var(--txt); padding: 5px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-  .hero { padding: 64px 0 50px; text-align: center; background: radial-gradient(circle at 50% 0%, rgba(59,130,246,.16), transparent 62%); }
-  .pill { display: inline-block; background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.4); color: #fbbf24; padding: 4px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px; }
-  h1 { margin: 0 auto 16px; max-width: 780px; font-size: clamp(28px, 4.5vw, 46px); line-height: 1.16; }
-  .hero p { margin: 0 auto 28px; max-width: 670px; color: var(--mut); font-size: 16.5px; }
-  .cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 15px; transition: .18s; cursor: pointer; border: none; }
-  .btn-p { background: var(--acc); color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,.32); }
-  .btn-p:hover { background: #2563eb; transform: translateY(-1px); }
-  .btn-s { background: var(--surf2); color: var(--txt); border: 1px solid var(--brd); }
-  .btn-s:hover { border-color: #60a5fa; transform: translateY(-1px); }
-  .box { margin: 40px auto 0; background: var(--surf); border: 1px solid var(--brd); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.55); text-align: left; }
-  .box-top { display: flex; justify-content: space-between; padding: 10px 16px; background: var(--surf2); border-bottom: 1px solid var(--brd); font-size: 12.5px; color: var(--mut); }
-  .box-body { display: grid; grid-template-columns: 230px 1fr; min-height: 200px; }
-  .tcol { padding: 12px; border-right: 1px solid var(--brd); background: #111620; }
-  .trk { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--brd); background: var(--surf); margin-bottom: 8px; font-size: 12.5px; }
-  .rcol { padding: 14px; position: relative; background: #0d1118; }
-  .head { position: absolute; left: 38%; top: 0; bottom: 0; width: 2px; background: #ef4444; }
-  .note { height: 11px; border-radius: 3px; margin-bottom: 9px; }
-  section { padding: 50px 0; border-top: 1px solid var(--brd); }
-  h2 { font-size: 25px; margin: 0 0 8px; }
-  .sub { color: var(--mut); margin: 0 0 26px; font-size: 15px; }
-  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .card { background: var(--surf); border: 1px solid var(--brd); border-radius: 12px; padding: 20px 22px; }
-  .card h3 { margin: 0 0 8px; font-size: 17px; color: #93c5fd; }
-  .card p { margin: 0; color: var(--mut); font-size: 14px; }
-  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
-  .ed { background: linear-gradient(180deg, var(--surf), #111620); border: 1px solid var(--brd); border-radius: 14px; padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; }
-  .ed.main { border-color: var(--acc); }
-  .ed h3 { margin: 6px 0 10px; font-size: 20px; }
-  .ed ul { margin: 0 0 20px; padding-left: 18px; color: var(--mut); font-size: 14px; }
-  .ed li { margin-bottom: 6px; }
-  pre { background: #080a0f; border: 1px solid var(--brd); border-radius: 10px; padding: 15px 18px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13.5px; color: #e2e8f0; }
-  footer { border-top: 1px solid var(--brd); padding: 30px 0 46px; color: var(--mut); font-size: 13.5px; text-align: center; }
-  @media(max-width:720px){ .box-body{grid-template-columns:1fr} .tcol{border-right:none;border-bottom:1px solid var(--brd)} }
+  code, pre, .mono { font-family: var(--mono); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+
+  nav { position: sticky; top: 0; z-index: 50; background: var(--bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--brd); }
+  .nav-in { display: flex; justify-content: space-between; align-items: center; min-height: 92px; padding: 8px 0; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+  .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #0f172a; color: #38bdf8; font-family: var(--mono); font-size: 13px; font-weight: 700; }
+  .nav-r { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--mut); }
+  .nav-r a { white-space: nowrap; } .nav-r a:hover { color: var(--txt); }
+  .lbtn { width: 46px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--surf); border: 1px solid var(--brd); border-radius: 7px; font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--txt); cursor: pointer; flex-shrink: 0; }
+  .lbtn:hover { border-color: var(--brd2); background: var(--btn-h); }
+
+  .hero { padding: 64px 0 52px; text-align: center; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; border-bottom: 1px solid var(--brd); }
+  .hero-fade { background: radial-gradient(circle at 50% 40%, var(--bg) 42%, transparent 100%); padding: 12px 0; }
+  .tag-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--mut); background: var(--bg); border: 1px solid var(--brd); padding: 5px 14px; border-radius: 999px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); margin-bottom: 18px; }
+  .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  h1 { font-size: clamp(26px, 4.6vw, 52px); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; margin: 0 auto 16px; max-width: 780px; }
+  .lead { color: var(--mut); font-size: clamp(15.5px, 1.4vw, 19px); max-width: 740px; margin: 0 auto 28px; }
+  .cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 8px; font-size: 14.5px; font-weight: 600; transition: .15s; border: 1px solid transparent; }
+  .btn-dark { background: var(--acc); color: var(--acc-txt); box-shadow: 0 4px 12px rgba(200,30,50,0.22); }
+  .btn-dark:hover { background: var(--acc-h); transform: translateY(-1px); }
+  .btn-light { background: var(--bg); color: var(--txt); border-color: var(--brd); box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  .btn-light:hover { border-color: var(--brd2); background: var(--btn-h); transform: translateY(-1px); }
+  section { padding: 54px 0; border-bottom: 1px solid var(--brd); }
+  .sec-label { font-family: var(--mono); font-size: 12.5px; color: var(--acc); font-weight: 600; margin-bottom: 6px; display: block; }
+  h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: var(--mut); margin: 0 0 28px; font-size: 15.5px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 16px; }
+  .card { background: var(--bg); border: 1px solid var(--brd); border-radius: 10px; padding: 20px; transition: .15s; }
+  .card:hover { border-color: var(--brd2); box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
+  .card-tag { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--mut); background: var(--surf); border: 1px solid var(--brd); padding: 2px 8px; border-radius: 5px; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 700; }
+  .card p { margin: 0; font-size: 14px; color: var(--mut); }
+
+  .dl-panel { background: var(--surf); border: 1px solid var(--brd); border-radius: 12px; padding: 28px 30px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .dl-panel ul { margin: 12px 0 0; padding-left: 18px; color: var(--mut); font-size: 14.5px; }
+  .dl-panel li { margin-bottom: 6px; }
+  .dl-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+  .note-box { margin-top: 18px; padding: 14px 18px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 14px; }
+
+  .term { border: 1px solid var(--brd); border-radius: 10px; overflow: hidden; background: var(--bg); box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+  .term-top { background: var(--surf); border-bottom: 1px solid var(--brd); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--mut); }
+  .dots { display: flex; gap: 6px; }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
+  pre { margin: 0; padding: 18px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; color: #1e293b; background: var(--bg); }
+  .cmt { color: #94a3b8; }
+  .cmd { color: var(--con-acc); font-weight: 600; }
+  .str { color: #fde047; }
+  .flg { color: #38bdf8; }
+
+  footer { padding: 30px 0 42px; color: var(--mut); font-size: 13.5px; }
+  .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .logo-img { height: 90px; width: auto; display: block; flex-shrink: 0; }
+  .brand-title { font-size: 26px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; color: var(--txt); white-space: nowrap; }
+  @media(max-width:760px){
+    .nav-r a { display: none; } .logo-img { height: 58px; } .brand-title { font-size: 18px; }
+    .brand { gap: 10px !important; }
+    .hero { padding: 40px 0 36px; }
+    .cta .btn { width: 100%; }
+    .dl-panel { padding: 20px; }
+    .dl-actions { width: 100%; }
+    .dl-actions .btn { width: 100%; }
+    pre { font-size: 12px; padding: 14px; }
+  }
 </style>
-<meta name="description" content="JINX MuScriptor Studio - бесплатная автономная Windows-студия и CLI для мультинструментальной AI-транскрипции аудио в MIDI, ноты и гитарные табулатуры.">
-<meta name="keywords" content="JINX MuScriptor Studio, Audio to MIDI, AI транскрипция музыки, распознавание нот, MIDI, Piano Roll, табулатуры, MuScriptor, нейросеть для музыки">
-<meta property="og:title" content="JINX MuScriptor Studio - AI-транскрипция аудио в MIDI и ноты">
-<meta property="og:description" content="Портативная Windows-студия с нативным Piano Roll, нотным станом, грифом гитары и пакетным CLI на базе нейросети MuScriptor.">
-<meta property="og:type" content="website">
 </head>
 <body>
 
 <nav><div class="wrap nav-in">
-  <div class="brand"><span class="badge-b">JINX</span><span>MuScriptor Studio</span></div>
-  <div class="links">
-    <a href="#features" data-i="nf">Возможности</a>
-    <a href="#editions" data-i="nd">Скачать</a>
-    <a href="#cli" data-i="nc">CLI-утилита</a>
-    <a id="ghL" href="https://github.com/jinx-console/JINX-MuScriptor-Studio" target="_blank">GitHub</a>
+  <a class="brand" href="#" style="gap:14px"><img src="logo.svg" alt="JINX" class="logo-img"><span class="brand-title">MuScriptor<br>Studio</span></a>
+  <div class="nav-r">
+    <a href="#features" data-i="nf">&#1042;&#1086;&#1079;&#1084;&#1086;&#1078;&#1085;&#1086;&#1089;&#1090;&#1080;</a>
+    <a href="#download" data-i="nd">&#1057;&#1082;&#1072;&#1095;&#1072;&#1090;&#1100;</a>
+    <a href="#cli" data-i="nc">Batch CLI</a>
+    <a href="https://github.com/jinx-console/JINX-MuScriptor-Studio" target="_blank">GitHub</a>
     <button class="lbtn" id="lBtn" onclick="tLang()">EN</button>
   </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
-  <div class="pill">Public Alpha &bull; Portable Windows Studio &amp; Batch CLI</div>
-  <h1 data-i="ht">Превращайте любую аудиозапись в многодорожечный MIDI, ноты и гитарные табы</h1>
-  <p data-i="hs">Автономная Windows-студия на базе открытой нейросети MuScriptor (Kyutai &amp; Mirelo) с нативным Piano Roll, интерактивным грифом гитары и пакетным CLI.</p>
+<header class="hero"><div class="hero-fade"><div class="wrap">
+  <div class="tag-pill"><span class="dot-ok"></span><span>v0.1.0-alpha &bull; Windows x64 &bull; 100% Offline</span></div>
+  <h1 data-i="ht">&#1040;&#1074;&#1090;&#1086;&#1085;&#1086;&#1084;&#1085;&#1072;&#1103; &#1089;&#1090;&#1072;&#1085;&#1094;&#1080;&#1103; AI-&#1090;&#1088;&#1072;&#1085;&#1089;&#1082;&#1088;&#1080;&#1087;&#1094;&#1080;&#1080; &#1072;&#1091;&#1076;&#1080;&#1086; &#1074; MIDI, &#1085;&#1086;&#1090;&#1099; &#1080; &#1090;&#1072;&#1073;&#1099;</h1>
+  <p class="lead" data-i="hs">&#1055;&#1086;&#1088;&#1090;&#1072;&#1090;&#1080;&#1074;&#1085;&#1072;&#1103; Windows-&#1089;&#1090;&#1091;&#1076;&#1080;&#1103; &#1085;&#1072; &#1073;&#1072;&#1079;&#1077; &#1085;&#1077;&#1081;&#1088;&#1086;&#1089;&#1077;&#1090;&#1080; MuScriptor &#1089; &#1085;&#1072;&#1090;&#1080;&#1074;&#1085;&#1099;&#1084; &#1080;&#1085;&#1090;&#1077;&#1088;&#1092;&#1077;&#1081;&#1089;&#1086;&#1084; WinAPI &#1080; &#1074;&#1089;&#1090;&#1088;&#1086;&#1077;&#1085;&#1085;&#1086;&#1081; CLI-&#1091;&#1090;&#1080;&#1083;&#1080;&#1090;&#1086;&#1081; &#1087;&#1072;&#1082;&#1077;&#1090;&#1085;&#1086;&#1081; &#1086;&#1073;&#1088;&#1072;&#1073;&#1086;&#1090;&#1082;&#1080;.</p>
   <div class="cta">
-    <a class="btn btn-p" id="dF1" href="#editions" data-i="bf">⬇ Скачать Studio Full (.ZIP)</a>
-    <a class="btn btn-s" id="dC1" href="#editions" data-i="bc">⚡ Скачать CLI Mini (.ZIP)</a>
+    <a class="btn btn-dark" href="https://github.com/jinx-console/JINX-MuScriptor-Studio/releases" target="_blank" data-i="bf">&#8681; &#1057;&#1082;&#1072;&#1095;&#1072;&#1090;&#1100; &#1085;&#1072; GitHub Releases</a>
+    <a class="btn btn-light" href="https://sourceforge.net/projects/jinx-muscriptor-studio/" target="_blank" data-i="bc">&#1047;&#1077;&#1088;&#1082;&#1072;&#1083;&#1086; SourceForge</a>
+    <a class="btn btn-light" href="https://github.com/jinx-console/JINX-MuScriptor-Studio" target="_blank">&lt;/&gt; GitHub</a>
   </div>
-  <div class="box">
-    <div class="box-top"><div>JINX MuScriptor Studio &mdash; Piano Roll &bull; Guitar Fretboard &bull; FluidSynth</div><div>CPU / CUDA</div></div>
-    <div class="box-body">
-      <div class="tcol">
-        <div class="trk"><b style="color:#38bdf8">&#9632; Acoustic Guitar</b><br><span style="color:var(--mut);font-size:11.5px">Ch 1 &bull; Mute / Solo</span></div>
-        <div class="trk"><b style="color:#4ade80">&#9632; Electric Bass</b><br><span style="color:var(--mut);font-size:11.5px">Ch 2 &bull; Mute / Solo</span></div>
-        <div class="trk"><b style="color:#f59e0b">&#9632; Acoustic Piano</b><br><span style="color:var(--mut);font-size:11.5px">Ch 3 &bull; Mute / Solo</span></div>
-      </div>
-      <div class="rcol">
-        <div class="head"></div>
-        <div class="note" style="width:120px;margin-left:20px;background:#38bdf8"></div>
-        <div class="note" style="width:165px;margin-left:155px;background:#38bdf8"></div>
-        <div class="note" style="width:140px;margin-left:45px;background:#4ade80"></div>
-        <div class="note" style="width:190px;margin-left:210px;background:#4ade80"></div>
-        <div class="note" style="width:110px;margin-left:95px;background:#f59e0b"></div>
-      </div>
+</div></div></header>
+<section id="features"><div class="wrap">
+  <span class="sec-label">&lt;capabilities&gt;</span>
+  <h2 data-i="fh">&#1042;&#1089;&#1105; &#1076;&#1083;&#1103; &#1088;&#1072;&#1079;&#1073;&#1086;&#1088;&#1072; &#1084;&#1091;&#1079;&#1099;&#1082;&#1080; &#1074; &#1086;&#1076;&#1085;&#1086;&#1084; &#1086;&#1082;&#1085;&#1077;</h2>
+  <p class="sub" data-i="fs">&#1051;&#1105;&#1075;&#1082;&#1072;&#1103; &#1072;&#1088;&#1093;&#1080;&#1090;&#1077;&#1082;&#1090;&#1091;&#1088;&#1072; &#1085;&#1072; PowerShell + WinAPI &#1073;&#1077;&#1079; &#1090;&#1103;&#1078;&#1105;&#1083;&#1099;&#1093; &#1074;&#1077;&#1073;-&#1076;&#1074;&#1080;&#1078;&#1082;&#1086;&#1074;.</p>
+  <div class="grid">
+    <div class="card"><span class="card-tag">&lt;PianoRoll&gt;</span><h3 data-i="f1t">Piano Roll &#1080; &#1085;&#1086;&#1090;&#1085;&#1099;&#1081; &#1089;&#1090;&#1072;&#1085;</h3><p data-i="f1d">&#1052;&#1085;&#1086;&#1075;&#1086;&#1076;&#1086;&#1088;&#1086;&#1078;&#1077;&#1095;&#1085;&#1072;&#1103; &#1084;&#1072;&#1090;&#1088;&#1080;&#1094;&#1072; &#1076;&#1086; 35 &#1080;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;&#1086;&#1074;, &#1087;&#1072;&#1088;&#1090;&#1080;&#1090;&#1091;&#1088;&#1072; &#1080; &#1090;&#1086;&#1095;&#1085;&#1072;&#1103; &#1089;&#1080;&#1085;&#1093;&#1088;&#1086;&#1085;&#1080;&#1079;&#1072;&#1094;&#1080;&#1103;.</p></div>
+    <div class="card"><span class="card-tag">&lt;GuitarView&gt;</span><h3 data-i="f2t">6-&#1089;&#1090;&#1088;&#1091;&#1085;&#1085;&#1099;&#1081; &#1075;&#1088;&#1080;&#1092; &#1075;&#1080;&#1090;&#1072;&#1088;&#1099;</h3><p data-i="f2d">&#1040;&#1074;&#1090;&#1086;&#1087;&#1086;&#1076;&#1073;&#1086;&#1088; &#1083;&#1072;&#1076;&#1086;&#1074;, &#1089;&#1090;&#1088;&#1091;&#1085; &#1080; &#1072;&#1087;&#1087;&#1083;&#1080;&#1082;&#1072;&#1090;&#1091;&#1088; &#1072;&#1082;&#1082;&#1086;&#1088;&#1076;&#1086;&#1074; &#1074; &#1088;&#1077;&#1072;&#1083;&#1100;&#1085;&#1086;&#1084; &#1074;&#1088;&#1077;&#1084;&#1077;&#1085;&#1080;.</p></div>
+    <div class="card"><span class="card-tag">&lt;FluidSynth&gt;</span><h3 data-i="f3t">&#1057;&#1080;&#1085;&#1090;&#1077;&#1079; &#1080; Split Ears</h3><p data-i="f3d">&#1042;&#1089;&#1090;&#1088;&#1086;&#1077;&#1085;&#1085;&#1099;&#1081; MIDI-&#1089;&#1080;&#1085;&#1090;&#1077;&#1079;&#1072;&#1090;&#1086;&#1088; &#1080; &#1088;&#1077;&#1078;&#1080;&#1084; &#1089;&#1088;&#1072;&#1074;&#1085;&#1077;&#1085;&#1080;&#1103; &laquo;&#1055;&#1086; &#1091;&#1096;&#1072;&#1084;&raquo;.</p></div>
+    <div class="card"><span class="card-tag">&lt;CPU / CUDA&gt;</span><h3 data-i="f4t">&#1052;&#1086;&#1076;&#1077;&#1083;&#1080; Small / Medium / Large</h3><p data-i="f4d">&#1051;&#1086;&#1082;&#1072;&#1083;&#1100;&#1085;&#1099;&#1077; &#1074;&#1099;&#1095;&#1080;&#1089;&#1083;&#1077;&#1085;&#1080;&#1103; &#1085;&#1072; CPU &#1080;&#1083;&#1080; NVIDIA GPU (float16/float32) &#1073;&#1077;&#1079; &#1086;&#1073;&#1083;&#1072;&#1082;&#1072;.</p></div>
+    <div class="card"><span class="card-tag">&lt;Export&gt;</span><h3 data-i="f5t">&#1069;&#1082;&#1089;&#1087;&#1086;&#1088;&#1090; MIDI &#1080; &#1072;&#1091;&#1076;&#1080;&#1086;</h3><p data-i="f5d">&#1057;&#1086;&#1093;&#1088;&#1072;&#1085;&#1077;&#1085;&#1080;&#1077; .mid (&#1089; Mute/Solo) &#1080; &#1088;&#1077;&#1085;&#1076;&#1077;&#1088;&#1080;&#1085;&#1075; &#1074; WAV, MP3 &#1080; OGG.</p></div>
+    <div class="card"><span class="card-tag">&lt;Batch CLI&gt;</span><h3 data-i="f6t">&#1055;&#1072;&#1082;&#1077;&#1090;&#1085;&#1099;&#1081; CLI &#1074; &#1082;&#1086;&#1084;&#1087;&#1083;&#1077;&#1082;&#1090;&#1077;</h3><p data-i="f6d">&#1051;&#1105;&#1075;&#1082;&#1072;&#1103; &#1082;&#1086;&#1085;&#1089;&#1086;&#1083;&#1100;&#1085;&#1072;&#1103; &#1091;&#1090;&#1080;&#1083;&#1080;&#1090;&#1072; &#1074; &#1086;&#1090;&#1076;&#1077;&#1083;&#1100;&#1085;&#1086;&#1081; &#1087;&#1072;&#1087;&#1082;&#1077;; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1077;&#1090; &#1080; &#1086;&#1090;&#1076;&#1077;&#1083;&#1100;&#1085;&#1086; &#1089; Python.</p></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <span class="sec-label">&lt;portable-release&gt;</span>
+  <h2 data-i="eh">&#1057;&#1082;&#1072;&#1095;&#1072;&#1090;&#1100; JINX MuScriptor Studio</h2>
+  <p class="sub" data-i="es">&#1045;&#1076;&#1080;&#1085;&#1099;&#1081; &#1076;&#1080;&#1089;&#1090;&#1088;&#1080;&#1073;&#1091;&#1090;&#1080;&#1074; v0.1.0-alpha &mdash; &#1091;&#1089;&#1090;&#1072;&#1085;&#1086;&#1074;&#1082;&#1072; &#1085;&#1077; &#1090;&#1088;&#1077;&#1073;&#1091;&#1077;&#1090;&#1089;&#1103;, &#1088;&#1072;&#1089;&#1087;&#1072;&#1082;&#1091;&#1081;&#1090;&#1077; &#1080; &#1079;&#1072;&#1087;&#1091;&#1089;&#1082;&#1072;&#1081;&#1090;&#1077;.</p>
+  <div class="dl-panel">
+    <div>
+      <span class="card-tag">Windows 10 / 11 (x64) &bull; v0.1.0-alpha</span>
+      <h3 style="margin:4px 0 6px;font-size:20px">JINX MuScriptor Studio (Portable)</h3>
+      <ul>
+        <li data-i="e11">&#1043;&#1088;&#1072;&#1092;&#1080;&#1095;&#1077;&#1089;&#1082;&#1072;&#1103; &#1089;&#1090;&#1091;&#1076;&#1080;&#1103; (WinAPI GUI, &#1090;&#1077;&#1084;&#1099;, RU/EN)</li>
+        <li data-i="e12">&#1055;&#1080;&#1072;&#1085;&#1086;-&#1088;&#1086;&#1083;&#1083;, &#1085;&#1086;&#1090;&#1085;&#1099;&#1081; &#1089;&#1090;&#1072;&#1085;, 6-&#1089;&#1090;&#1088;&#1091;&#1085;&#1085;&#1099;&#1081; &#1075;&#1088;&#1080;&#1092; &#1080; FluidSynth</li>
+        <li data-i="e13">&#1051;&#1105;&#1075;&#1082;&#1072;&#1103; &#1082;&#1086;&#1085;&#1089;&#1086;&#1083;&#1100;&#1085;&#1072;&#1103; &#1091;&#1090;&#1080;&#1083;&#1080;&#1090;&#1072; &#1087;&#1072;&#1082;&#1077;&#1090;&#1085;&#1086;&#1081; &#1086;&#1073;&#1088;&#1072;&#1073;&#1086;&#1090;&#1082;&#1080; &#1074; &#1086;&#1090;&#1076;&#1077;&#1083;&#1100;&#1085;&#1086;&#1081; &#1087;&#1072;&#1087;&#1082;&#1077;</li>
+      </ul>
+    </div>
+    <div class="dl-actions">
+      <a class="btn btn-dark" href="https://github.com/jinx-console/JINX-MuScriptor-Studio/releases" target="_blank" data-i="bf">&#8681; GitHub Releases</a>
+      <a class="btn btn-light" href="https://sourceforge.net/projects/jinx-muscriptor-studio/" target="_blank" data-i="bc">&#1047;&#1077;&#1088;&#1082;&#1072;&#1083;&#1086; SourceForge</a>
     </div>
   </div>
-</div></header>
-<section id="features"><div class="wrap">
-  <h2 data-i="fh">Всё для разбора музыки в одном окне</h2>
-  <p class="sub" data-i="fs">Не требует установки Python в систему — всё необходимое уже упаковано в портативную сборку.</p>
-  <div class="g3">
-    <div class="card"><h3 data-i="f1t">Piano Roll и партитура</h3><p data-i="f1d">Многодорожечная матрица нот до 35 инструментов, плавный зум и нотный стан.</p></div>
-    <div class="card"><h3 data-i="f2t">Интерактивный гриф гитары</h3><p data-i="f2d">Визуализация ладов, струн и аппликатур аккордов синхронно с музыкой.</p></div>
-    <div class="card"><h3 data-i="f3t">Плеер FluidSynth и Split Ears</h3><p data-i="f3d">Режим «По ушам» разводит оригинал и MIDI в левый и правый каналы.</p></div>
-    <div class="card"><h3 data-i="f4t">Гибкие настройки ИИ (CPU / GPU)</h3><p data-i="f4d">Модели Small, Medium и Large, выбор CUDA/CPU, float16/float32, CFG и квантизация.</p></div>
-    <div class="card"><h3 data-i="f5t">Экспорт в MIDI и аудио</h3><p data-i="f5d">Сохранение .mid (с учётом Mute/Solo) и рендеринг в WAV 16/24-bit, MP3 и OGG.</p></div>
-    <div class="card"><h3 data-i="f6t">Пакетный CLI (jinx-cli.exe)</h3><p data-i="f6d">Перетащите папку с альбомом на jinx-cli.exe для массовой конвертации треков.</p></div>
-  </div>
+  <div class="note-box" data-i="tip"><b>CLI &#1074; &#1086;&#1090;&#1076;&#1077;&#1083;&#1100;&#1085;&#1086;&#1081; &#1087;&#1072;&#1087;&#1082;&#1077;:</b> &#1082;&#1086;&#1085;&#1089;&#1086;&#1083;&#1100;&#1085;&#1072;&#1103; &#1091;&#1090;&#1080;&#1083;&#1080;&#1090;&#1072; &#1079;&#1072;&#1085;&#1080;&#1084;&#1072;&#1077;&#1090; &#1084;&#1080;&#1085;&#1080;&#1084;&#1091;&#1084; &#1084;&#1077;&#1089;&#1090;&#1072; &#1080; &#1074;&#1093;&#1086;&#1076;&#1080;&#1090; &#1074; &#1089;&#1086;&#1089;&#1090;&#1072;&#1074; &#1072;&#1088;&#1093;&#1080;&#1074;&#1072;. &#1045;&#1105; &#1090;&#1072;&#1082;&#1078;&#1077; &#1084;&#1086;&#1078;&#1085;&#1086; &#1089;&#1082;&#1086;&#1087;&#1080;&#1088;&#1086;&#1074;&#1072;&#1090;&#1100; &#1080; &#1079;&#1072;&#1087;&#1091;&#1089;&#1082;&#1072;&#1090;&#1100; &#1086;&#1090;&#1076;&#1077;&#1083;&#1100;&#1085;&#1086;, &#1077;&#1089;&#1083;&#1080; &#1074; &#1089;&#1080;&#1089;&#1090;&#1077;&#1084;&#1077; &#1091;&#1089;&#1090;&#1072;&#1085;&#1086;&#1074;&#1083;&#1077;&#1085; Python.</div>
 </div></section>
-
-<section id="editions"><div class="wrap">
-  <h2 data-i="eh">Выберите подходящую сборку</h2>
-  <p class="sub" data-i="es">Обе редакции полностью автономны и поддерживают NVIDIA CUDA и CPU.</p>
-  <div class="g2">
-    <div class="ed main"><div>
-      <div style="font-size:12px;font-weight:700;color:#60a5fa;text-transform:uppercase" data-i="e1t">Рекомендуемая &bull; Полная студия</div>
-      <h3>JINX MuScriptor Studio Full</h3>
-      <ul>
-        <li data-i="e11">Графический интерфейс (Page 1&ndash;5) с темами и RU/EN</li>
-        <li data-i="e12">Многодорожечный Piano Roll, ноты и гитарный модуль</li>
-        <li data-i="e13">FluidSynth + SoundFont + экспорт WAV/MP3/OGG</li>
-        <li data-i="e14">Консольная утилита <code>jinx-cli.exe</code> в комплекте</li>
-      </ul>
-    </div><a class="btn btn-p" id="dF2" href="https://drive.google.com/uc?export=download&id=1XxtkEYPWpvXlvlcR0WwzOSMJ0Y3TUiau" target="_blank" data-i="bf">⬇ Скачать Studio Full (.ZIP)</a></div>
-    <div class="ed"><div>
-      <div style="font-size:12px;font-weight:700;color:#60a5fa;text-transform:uppercase" data-i="e2t">Облегчённая &bull; Только консоль</div>
-      <h3>JINX MuScriptor CLI Mini</h3>
-      <ul>
-        <li data-i="e21">Нативный конвертер <code>jinx-cli.exe</code> с Drag &amp; Drop</li>
-        <li data-i="e22">Облегчённый микро-Python с сохранённым <code>pip</code></li>
-        <li data-i="e23">Интерактивный HTML-справочник и гайд по HF Token</li>
-        <li data-i="e24">Идеально для массовой обработки папок</li>
-      </ul>
-    </div><a class="btn btn-s" id="dC2" href="https://drive.google.com/uc?export=download&id=12x00a3fXOzSHI90cTXyz7xbHTssmy9v2" target="_blank" data-i="bc">⚡ Скачать CLI Mini (.ZIP)</a></div>
-  </div>
-</div></section>
-
 <section id="cli"><div class="wrap">
-  <h2 data-i="ch">Примеры работы в командной строке</h2>
-  <p class="sub" data-i="cs">Поддерживаются .mp3, .wav, .flac, .ogg, .m4a, .aac, .opus и произвольные папки с весами через --models-dir.</p>
-  <pre>jinx-cli.exe "D:\Music\song.mp3"
-jinx-cli.exe "D:\Music\Album" -o "D:\MIDI" --model large --device cuda --dtype float16
-jinx-cli.exe "D:\Music\Archive" -o "D:\MIDI" --skip-existing --models-dir "D:\Models"
-jinx-cli.exe "D:\Mix.wav" --instruments "distorted_electric_guitar,electric_bass,drums" --cfg 2.0 --quantize</pre>
+  <span class="sec-label">&lt;terminal-examples&gt;</span>
+  <h2 data-i="ch">&#1055;&#1072;&#1082;&#1077;&#1090;&#1085;&#1072;&#1103; &#1082;&#1086;&#1085;&#1074;&#1077;&#1088;&#1090;&#1072;&#1094;&#1080;&#1103; &#1087;&#1072;&#1087;&#1086;&#1082; &#1074; CLI</h2>
+  <p class="sub" data-i="cs">&#1043;&#1083;&#1072;&#1074;&#1085;&#1072;&#1103; &#1092;&#1080;&#1096;&#1082;&#1072; CLI &mdash; &#1087;&#1077;&#1088;&#1077;&#1074;&#1086;&#1076; &#1089;&#1088;&#1072;&#1079;&#1091; &#1074;&#1089;&#1077;&#1093; &#1072;&#1091;&#1076;&#1080;&#1086;&#1092;&#1072;&#1081;&#1083;&#1086;&#1074; &#1080;&#1079; &#1087;&#1072;&#1087;&#1082;&#1080; (.mp3, .wav, .flac, .ogg, .m4a).</p>
+  <div class="term">
+    <div class="term-top"><div class="dots"><span></span><span></span><span></span></div><span>PowerShell / CLI</span></div>
+    <pre><span class="cmt"># Batch convert an entire album folder to MIDI</span>
+<span class="cmd">jinx-cli.exe</span> <span class="str">"D:\Music\Album"</span> <span class="flg">-o</span> <span class="str">"D:\MIDI"</span> <span class="flg">--model</span> medium
+
+<span class="cmt"># GPU batch processing (skip already converted files)</span>
+<span class="cmd">jinx-cli.exe</span> <span class="str">"D:\Music\Archive"</span> <span class="flg">-o</span> <span class="str">"D:\MIDI"</span> <span class="flg">--model</span> large <span class="flg">--device</span> cuda <span class="flg">--dtype</span> float16 <span class="flg">--skip-existing</span></pre>
+  </div>
 </div></section>
 
-<footer><div class="wrap">
-  <p style="margin:0 0 6px"><b>JINX MuScriptor Studio</b> &mdash; Desktop GUI &amp; Batch CLI wrapper</p>
-  <p style="margin:0" data-i="ft">Основано на открытой модели MuScriptor (Kyutai &amp; Mirelo &mdash; код MIT, веса CC BY-NC 4.0).</p>
+<footer><div class="wrap foot-in">
+  <div><b>JINX MuScriptor Studio</b> &bull; &copy; 2026 JINX Console Ltd. &bull; <a href="mailto:hoifex1@gmail.com" style="color:var(--acc)">hoifex1@gmail.com</a></div>
+  <div data-i="ft">MIT License &bull; Powered by open MuScriptor model</div>
 </div></footer>
 
 <script>
-const REPO_URL = "https://github.com";
-document.getElementById("ghL").href = REPO_URL;
-if (REPO_URL !== "https://github.com") {
-  ["dF1","dC1","dF2","dC2"].forEach(id => document.getElementById(id).href = REPO_URL + "/releases/latest");
-}
 const en = {
-  nf:"Features", nd:"Download", nc:"CLI Utility",
-  ht:"Turn Any Audio Recording into Multi-Track MIDI, Sheet Music & Guitar Tabs",
-  hs:"Standalone Windows desktop studio powered by the open MuScriptor neural model (Kyutai & Mirelo) featuring a native Piano Roll, interactive guitar fretboard, and batch CLI.",
-  bf:"⬇ Download Studio Full (.ZIP)", bc:"⚡ Download CLI Mini (.ZIP)",
-  fh:"Everything for Music Transcription in One Place",
-  fs:"No system-wide Python installation required - everything is bundled in a clean portable package.",
-  f1t:"Piano Roll & Sheet Music", f1d:"Multi-track note matrix supporting up to 35 instruments, smooth zooming, and staff notation.",
-  f2t:"Interactive Guitar Fretboard", f2d:"Real-time visualization of strings, frets, and chord shapes synchronized with playback.",
-  f3t:"FluidSynth Player & Split Ears", f3d:"Split Ears mode routes original audio to the left channel and MIDI to the right for instant verification.",
-  f4t:"Flexible AI Engine (CPU / GPU)", f4d:"Supports Small, Medium, and Large models, CUDA/CPU toggle, float16/float32, CFG, and quantization.",
-  f5t:"MIDI & Audio Rendering", f5d:"Export multi-track .mid (preserving Mute/Solo) or render audio to WAV 16/24-bit, MP3, and OGG.",
-  f6t:"Batch CLI (jinx-cli.exe)", f6d:"Drag & drop an entire album folder onto jinx-cli.exe to automate bulk conversions.",
-  eh:"Choose Your Edition", es:"Both editions are completely portable and support NVIDIA CUDA as well as CPU.",
-  e1t:"Recommended • Complete Studio",
-  e11:"Full Desktop GUI (Pages 1-5) with themes and RU/EN localization",
-  e12:"Multi-track Piano Roll, Sheet Music & Guitar Fretboard module",
-  e13:"FluidSynth engine + SoundFont + WAV/MP3/OGG export",
-  e14:"Includes batch command-line utility jinx-cli.exe",
-  e2t:"Lightweight • Command-Line Only",
-  e21:"Native jinx-cli.exe batch converter with Drag & Drop",
-  e22:"Slimmed portable micro-Python runtime with pip preserved",
-  e23:"Interactive HTML manual & HuggingFace token guide",
-  e24:"Ideal for bulk folder processing and automation",
-  ch:"Command-Line Usage Examples", cs:"Supports .mp3, .wav, .flac, .ogg, .m4a, .aac, .opus and custom weights via --models-dir.",
-  ft:"Powered by the open MuScriptor model (Kyutai & Mirelo - code under MIT, weights under CC BY-NC 4.0)."
+  nf:"Features", nd:"Download", nc:"Batch CLI",
+  ht:"Offline Windows Workstation for Audio-to-MIDI, Sheet Music & Guitar Tabs",
+  hs:"Portable studio powered by MuScriptor with native WinAPI UI and a bundled batch folder CLI utility.",
+  bf:"&#8681; Download on GitHub Releases", bc:"SourceForge Mirror",
+  fh:"Everything for Music Transcription in One Window",
+  fs:"Lightweight PowerShell + WinAPI architecture without heavy web engines.",
+  f1t:"Piano Roll & Sheet Music", f1d:"Multi-track matrix up to 35 instruments, staff notation, and timing alignment.",
+  f2t:"6-String Guitar Fretboard", f2d:"Real-time fret, string, and chord shape visualization.",
+  f3t:"FluidSynth & Split Ears", f3d:"Embedded MIDI synthesizer and channel-split A/B comparison mode.",
+  f4t:"Small / Medium / Large Models", f4d:"Local inference on CPU or NVIDIA GPU (float16/float32) with zero cloud uploads.",
+  f5t:"MIDI & Audio Export", f5d:"Save .mid (preserving Mute/Solo) and render audio to WAV, MP3, and OGG.",
+  f6t:"Bundled Batch CLI", f6d:"Lightweight command-line tool in a separate folder; also runs standalone with Python.",
+  eh:"Download JINX MuScriptor Studio", es:"Unified v0.1.0-alpha build &mdash; no installation required, extract and run.",
+  e11:"Desktop studio (WinAPI GUI, themes, RU/EN)",
+  e12:"Piano Roll, sheet music, 6-string guitar fretboard & FluidSynth",
+  e13:"Lightweight batch folder CLI utility in a separate directory",
+  tip:"<b>CLI in a separate folder:</b> The lightweight CLI tool is included in the archive and can also run standalone on any system with Python installed.",
+  ch:"Batch Folder Conversion in CLI", cs:"Main CLI highlight &mdash; batch process all audio files inside a folder (.mp3, .wav, .flac, .ogg, .m4a).",
+  ft:"MIT License &bull; Powered by open MuScriptor model"
 };
 let lang = "ru"; const ru = {};
 document.querySelectorAll("[data-i]").forEach(e => ru[e.dataset.i] = e.innerHTML);
@@ -195,9 +221,8 @@ function tLang() {
   document.getElementById("lBtn").textContent = lang === "ru" ? "EN" : "RU";
   document.querySelectorAll("[data-i]").forEach(e => { const k = e.dataset.i; e.innerHTML = (lang === "en" && en[k]) ? en[k] : ru[k]; });
 }
+function setTheme(name) { document.documentElement.setAttribute("data-theme", name || "white_black"); }
+setTheme("white_black");
 </script>
 </body>
 </html>
-
-
-
